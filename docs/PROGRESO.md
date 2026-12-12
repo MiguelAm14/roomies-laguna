@@ -27,7 +27,7 @@ Plantilla:
 
 ## Siguiente paso
 
-**Día 1:** unir `feat/backend-base` a `main` (cuando se pida). Después, auth (registro, login, `verificarToken`, `soloAdmin`) en su propia rama y CRUD de avisos. Pendiente: invitar a Jona al repo (https://github.com/MiguelAm14/roomies-laguna). Jona crea la instancia en OCI.
+**Día 1:** unir `feat/auth` a `main` (cuando se pida). Después, CRUD de avisos en `feat/crud-avisos`: `GET` con filtros, búsqueda sin acentos (`regexSinAcentos`) y orden, `GET /:id`, `POST`, `PUT` (dueño) y `DELETE` (admin). Pendiente: invitar a Jona al repo (https://github.com/MiguelAm14/roomies-laguna). Jona crea la instancia en OCI.
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -39,7 +39,7 @@ Plantilla:
 
 - [x] Repo con `.gitignore` y `.env.example` (backend y frontend)
 - [x] Backend: conexión a Mongo, catálogos, modelos `Usuario` y `Aviso`, `/api/health`
-- [ ] Auth: registro, login, `verificarToken`, `soloAdmin`
+- [x] Auth: registro, login, `verificarToken`, `soloAdmin`
 - [ ] CRUD de avisos (`GET`, `GET /:id`, `POST`, `PUT`, `DELETE` solo admin) con filtros y orden
 - [x] Middleware `notFound` y `errorHandler`
 - [ ] Frontend: Router, `services/api.js`, AuthContext
@@ -68,6 +68,14 @@ Plantilla:
 ---
 
 ## Bitácora
+
+### 2026-12-12 · Auth (rama `feat/auth`)
+- **Quién:** Miguel
+- **Nivel:** 1
+- **Hecho:** `POST /api/auth/register` (siempre crea `usuario`, password con bcrypt, mínimo 6 caracteres) y `POST /api/auth/login` (mismo mensaje si falla el correo o la contraseña). Middleware `verificarToken` (deja `req.usuario = { id, rol }`) y `soloAdmin`. `soloAdmin` usa un solo mensaje, "Solo un administrador puede hacer esto", en lugar de uno por endpoint; actualizado en `docs/API.md`.
+- **Archivos:** `backend/src/controllers/authController.js`, `backend/src/routes/authRoutes.js`, `backend/src/middleware/auth.js`, `backend/src/app.js`, `docs/API.md`
+- **Cómo probar:** `npm run dev` en `backend/` y `curl.exe -X POST http://localhost:3000/api/auth/register -H "Content-Type: application/json" -d "{\"nombre\":\"Ana\",\"email\":\"ana@correo.com\",\"password\":\"secreto123\"}"`; luego lo mismo en `/api/auth/login` con `email` y `password`.
+- **Pendiente / problemas:** Nada. Probado con Mongo en una base aparte: registro (201, rol ignorado, sin `password` en la respuesta), correo repetido 409, faltan campos/password corto/correo inválido 400, login 200/401 (también contra inyección `{ "$ne": null }`), token faltante/inválido/expirado 401, usuario en ruta de admin 403, admin 200.
 
 ### 2026-12-12 · Backend base (rama `feat/backend-base`)
 - **Quién:** Miguel
