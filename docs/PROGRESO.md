@@ -27,7 +27,7 @@ Plantilla:
 
 ## Siguiente paso
 
-**Día 1:** Miguel invita a Jona al repo (https://github.com/MiguelAm14/roomies-laguna) y arranca el backend de nivel 1: `config/db.js`, `config/catalogos.js`, `app.js` + `server.js` con `/api/health`, modelos, `notFound`/`errorHandler`, auth y CRUD de avisos. Jona crea la instancia en OCI.
+**Día 1:** unir `feat/backend-base` a `main` (cuando se pida). Después, auth (registro, login, `verificarToken`, `soloAdmin`) en su propia rama y CRUD de avisos. Pendiente: invitar a Jona al repo (https://github.com/MiguelAm14/roomies-laguna). Jona crea la instancia en OCI.
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -38,10 +38,10 @@ Plantilla:
 ### Nivel 1 (rúbrica)
 
 - [x] Repo con `.gitignore` y `.env.example` (backend y frontend)
-- [ ] Backend: conexión a Mongo, catálogos, modelos `Usuario` y `Aviso`, `/api/health`
+- [x] Backend: conexión a Mongo, catálogos, modelos `Usuario` y `Aviso`, `/api/health`
 - [ ] Auth: registro, login, `verificarToken`, `soloAdmin`
 - [ ] CRUD de avisos (`GET`, `GET /:id`, `POST`, `PUT`, `DELETE` solo admin) con filtros y orden
-- [ ] Middleware `notFound` y `errorHandler`
+- [x] Middleware `notFound` y `errorHandler`
 - [ ] Frontend: Router, `services/api.js`, AuthContext
 - [ ] Páginas: Inicio, Listado (loading / error / vacío), Detalle, Publicar, Login, Registro, 404
 - [ ] Botón Eliminar visible solo para admin
@@ -68,6 +68,15 @@ Plantilla:
 ---
 
 ## Bitácora
+
+### 2026-12-12 · Backend base (rama `feat/backend-base`)
+- **Quién:** Miguel
+- **Nivel:** 1
+- **Hecho:** catálogos, conexión a Mongo, modelos `Usuario` y `Aviso` con mensajes de validación en español, `crearError`, `notFound`, `errorHandler` (también traduce el error de JSON mal formado; actualizado en `docs/API.md`), `app.js` con CORS, JSON, morgan y `/api/health`, y `server.js`.
+- **Archivos:** `backend/src/app.js`, `backend/src/server.js`, `backend/src/config/catalogos.js`, `backend/src/config/db.js`, `backend/src/models/Usuario.js`, `backend/src/models/Aviso.js`, `backend/src/utils/crearError.js`, `backend/src/middleware/notFound.js`, `backend/src/middleware/errorHandler.js`, `docs/API.md`
+- **Cómo probar:** en `backend/`, copiar `.env.example` a `.env` y `npm run dev`; luego `curl.exe http://localhost:3000/api/health` → `{"status":"ok"}` y `curl.exe http://localhost:3000/api/x` → 404 `{"error":{"message":"Ruta no encontrada"}}`.
+- **Pendiente / problemas:** Nada. Probado con MongoDB 9.0 local: conecta, health, 404, JSON mal formado, CORS, validaciones de los modelos, `password` oculto en consultas y correo duplicado → código 11000 (409 en el `errorHandler`).
+- **Entorno:** MongoDB Community 9.0 instalado con winget como servicio de Windows (arranque automático) en `D:\MongoDB\Server\9.0\` (datos en `data\`, logs en `log\`). mongosh quedó en `%LOCALAPPDATA%\Programs\mongosh` porque su instalador no permite cambiar la ruta.
 
 ### 2026-12-12 · Proyecto y repositorio inicializados
 - **Quién:** Miguel

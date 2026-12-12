@@ -61,6 +61,7 @@ export function errorHandler(err, req, res, next) {
 
   if (err.name === "ValidationError") { status = 400; message = Object.values(err.errors)[0].message; }
   if (err.name === "CastError") { status = 400; message = "El id no es válido"; }
+  if (err.type === "entity.parse.failed") { message = "Los datos enviados no son un JSON válido"; } // ya trae status 400
   if (err.code === 11000) { status = 409; message = "Ese correo ya tiene cuenta. Entra con tu contraseña."; }
   if (status === 500) {
     console.error(err);
