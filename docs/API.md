@@ -161,7 +161,9 @@ Crea un usuario **siempre** con rol `usuario` (si el body trae `rol`, se ignora)
 | Middleware | Qué hace | Error |
 |---|---|---|
 | `verificarToken` | Lee `Authorization: Bearer <token>`, lo verifica con `JWT_SECRET` y deja `req.usuario = { id, rol }` | `401` "Inicia sesión para continuar" (sin token) · `401` "Tu sesión expiró. Vuelve a entrar" (inválido o expirado) |
-| `soloAdmin` | Va después de `verificarToken`; revisa `req.usuario.rol === "admin"` | `403` con el mensaje de cada endpoint |
+| `soloAdmin` | Va después de `verificarToken`; revisa `req.usuario.rol === "admin"` | `403` "Solo un administrador puede hacer esto" |
+
+Los dos están en `backend/src/middleware/auth.js`.
 
 El permiso de **dueño** se revisa dentro del controlador: `aviso.creadoPor.toString() === req.usuario.id`.
 
@@ -355,7 +357,7 @@ Elimina el aviso (y sus imágenes, si las tiene).
 { "message": "Aviso eliminado" }
 ```
 
-**Errores:** `401` · `403` "Solo un administrador puede eliminar avisos" · `404`
+**Errores:** `401` · `403` "Solo un administrador puede hacer esto" · `404`
 
 ### `POST /avisos/:id/guardar` · Con sesión · Nivel 3
 
