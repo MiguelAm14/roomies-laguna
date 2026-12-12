@@ -27,7 +27,7 @@ Plantilla:
 
 ## Siguiente paso
 
-**Día 1:** Miguel hace el primer commit, sube el repo a GitHub e invita a Jona. Luego arranca el backend de nivel 1: `config/db.js`, `config/catalogos.js`, `app.js` + `server.js` con `/api/health`, modelos, `notFound`/`errorHandler`, auth y CRUD de avisos. Jona crea la instancia en OCI.
+**Día 1:** Miguel invita a Jona al repo (https://github.com/MiguelAm14/roomies-laguna) y arranca el backend de nivel 1: `config/db.js`, `config/catalogos.js`, `app.js` + `server.js` con `/api/health`, modelos, `notFound`/`errorHandler`, auth y CRUD de avisos. Jona crea la instancia en OCI.
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -75,7 +75,7 @@ Plantilla:
 - **Hecho:** `git init` (rama `main`) con `.gitignore` en la raíz. Backend con `package.json` (ESM, scripts `dev`/`start`/`seed`) y dependencias: express 5, mongoose, bcrypt, jsonwebtoken, dotenv, cors, morgan y nodemon. Frontend con la plantilla React de Vite (sin la demo) y `react-router` 7; `index.css` con los tokens de `docs/UI.md`. `.env.example` en los dos.
 - **Archivos:** `.gitignore`, `backend/package.json`, `backend/.env.example`, `frontend/package.json`, `frontend/.env.example`, `frontend/index.html`, `frontend/src/App.jsx`, `frontend/src/index.css`
 - **Cómo probar:** `npm install` en `backend/` y `frontend/`; en `frontend/`, `npm run dev` (abre en `localhost:5173`) y `npm run build`.
-- **Pendiente / problemas:** falta el primer commit, crear el repo en GitHub e invitar a Jona. El backend aún no tiene `src/` (`npm run dev` no arranca hasta crear `server.js`, que es la siguiente tarea).
+- **Pendiente / problemas:** repo creado (privado) en https://github.com/MiguelAm14/roomies-laguna con el primer commit; falta invitar a Jona como colaborador. El backend aún no tiene `src/` (`npm run dev` no arranca hasta crear `server.js`, que es la siguiente tarea).
 
 ### 2026-12-12 · Documentos movidos a `docs/`
 - **Quién:** Miguel

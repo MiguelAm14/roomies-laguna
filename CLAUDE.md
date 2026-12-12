@@ -29,7 +29,9 @@ Las secciones 4, 9, 10, 11 y 12 de `docs/REQUISITOS_PROYECTO_FINAL.md` (rúbrica
 
 - **Nunca** agregues al agente como coautor: nada de `Co-Authored-By`, "Generated with…", "🤖", firmas ni menciones a IA en commits, PRs, código, comentarios o README.
 - No hagas `commit`, `push`, crear ramas ni PRs **a menos que se pida explícitamente**.
-- Mensajes de commit en **español**, cortos y en imperativo: `Agrega filtro por municipio`, `Corrige validación de renta`.
+- Cada feature nueva se trabaja en **su propia rama** creada desde `main`, nunca directo en `main`. Nombre con el mismo prefijo del commit: `feat/auth`, `feat/crud-avisos`, `fix/filtro-renta`. Antes de implementar una feature, pregunta en qué rama trabajar si no se indicó. Unir la rama a `main` solo cuando se pida.
+- La configuración inicial del proyecto (estructura, dependencias, documentos) sí va directo en `main`.
+- Mensajes de commit con **Conventional Commits** y en **inglés**, cortos y en imperativo: `feat: add municipality filter`, `fix: validate rent amount`, `docs: update progress log`, `chore: initialize backend and frontend projects`.
 - Nunca reescribas historial (`push --force`, `rebase`, `reset --hard`) sin permiso.
 
 ## 2. Simplicidad ante todo
