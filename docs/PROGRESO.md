@@ -27,7 +27,7 @@ Plantilla:
 
 ## Siguiente paso
 
-**Día 1:** backend nivel 2 en su propia rama: `GET /avisos/sugerencias`, `GET /avisos/mios`, `GET /avisos/:id/contacto`, `PATCH /avisos/:id/disponible` y admin de usuarios (`GET /usuarios`, `PATCH /usuarios/:id/rol`). Jona: seed y colección Thunder. Pendiente: invitar a Jona al repo (https://github.com/MiguelAm14/roomies-laguna). Jona crea la instancia en OCI.
+**Backend de niveles 1 y 2 terminado.** Siguiente (día 2): frontend nivel 1 en su propia rama: Router, `services/api.js`, AuthContext, Login/Registro, Listado con filtros en la URL, Detalle, Publicar y 404. Jona: seed (`npm run seed`) y colección Thunder, y primer despliegue en OCI. Pendiente: invitar a Jona al repo (https://github.com/MiguelAm14/roomies-laguna). Jona crea la instancia en OCI.
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -68,6 +68,14 @@ Plantilla:
 ---
 
 ## Bitácora
+
+### 2026-12-12 · Backend nivel 2 (rama `feat/backend-nivel-2`)
+- **Quién:** Miguel
+- **Nivel:** 2
+- **Hecho:** `GET /api/avisos/sugerencias` (desde 3 letras, municipios y luego colonias de avisos disponibles, sin repetir, máximo 6), `GET /api/avisos/mios` (incluye rentados y teléfono), `GET /api/avisos/:id/contacto` (con sesión), `PATCH /api/avisos/:id/disponible` (solo dueño), `GET /api/usuarios` y `PATCH /api/usuarios/:id/rol` (solo admin; no puede cambiar su propio rol). Se completaron en `docs/API.md` los mensajes de error que faltaban.
+- **Archivos:** `backend/src/controllers/avisoController.js`, `backend/src/routes/avisoRoutes.js`, `backend/src/controllers/usuarioController.js`, `backend/src/routes/usuarioRoutes.js`, `backend/src/app.js`, `docs/API.md`
+- **Cómo probar:** `npm run dev` en `backend/`; `curl.exe "http://localhost:3000/api/avisos/sugerencias?q=tecno"`; los demás piden token: `-H "Authorization: Bearer <TOKEN>"` (el de `/api/usuarios` debe ser de un admin).
+- **Pendiente / problemas:** Nada en el backend. Probado con Mongo en una base aparte (40 casos), incluido que guardar `disponible` o `rol` no borra `telefono` ni `password`. Falta la parte del frontend de estas funciones (día 2).
 
 ### 2026-12-12 · CRUD de avisos (rama `feat/crud-avisos`)
 - **Quién:** Miguel

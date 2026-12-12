@@ -345,7 +345,7 @@ Actualiza los campos editables (los mismos de `POST`). `creadoPor` y `disponible
 
 **200**: el aviso actualizado. `false` = **Rentado** (deja de salir en el listado público).
 
-**Errores:** `400` si `disponible` no es booleano · `401` · `403` · `404`
+**Errores:** `400` "Disponible debe ser true o false" (si no es booleano) · `401` · `403` "No puedes cambiar un aviso que no es tuyo" · `404`
 
 ### `DELETE /avisos/:id` · Admin
 
@@ -401,7 +401,7 @@ Avisos guardados por el usuario actual (con `populate`), **incluidos los rentado
 
 **200**: el usuario actualizado (sin `password`).
 
-**Errores:** `400` rol inválido o "No puedes cambiar tu propio rol" (evita que el único admin se quite el rol por error) · `401` · `403` · `404`
+**Errores:** `400` "El rol no es válido" o "No puedes cambiar tu propio rol" (evita que el único admin se quite el rol por error) · `401` · `403` · `404` "Usuario no encontrado"
 
 > Al cambiar de rol, el usuario afectado debe **volver a iniciar sesión** para que su token tenga el rol nuevo.
 
