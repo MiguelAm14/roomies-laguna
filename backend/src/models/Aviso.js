@@ -29,10 +29,11 @@ const avisoSchema = new mongoose.Schema(
     colonia: { type: String, required: [true, "Escribe la colonia o localidad"], trim: true },
     renta: {
       type: Number,
+      cast: "La renta debe ser un número",
       required: [true, "Escribe la renta"],
       min: [0, "La renta no puede ser negativa"],
     },
-    amueblado: { type: Boolean, default: false },
+    amueblado: { type: Boolean, default: false, cast: "Amueblado debe ser sí o no" },
     etiquetas: [
       { type: String, enum: { values: ETIQUETAS, message: "Elige características de la lista" } },
     ],

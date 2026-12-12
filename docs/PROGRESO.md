@@ -27,7 +27,7 @@ Plantilla:
 
 ## Siguiente paso
 
-**Día 1:** unir `feat/auth` a `main` (cuando se pida). Después, CRUD de avisos en `feat/crud-avisos`: `GET` con filtros, búsqueda sin acentos (`regexSinAcentos`) y orden, `GET /:id`, `POST`, `PUT` (dueño) y `DELETE` (admin). Pendiente: invitar a Jona al repo (https://github.com/MiguelAm14/roomies-laguna). Jona crea la instancia en OCI.
+**Día 1:** backend nivel 2 en su propia rama: `GET /avisos/sugerencias`, `GET /avisos/mios`, `GET /avisos/:id/contacto`, `PATCH /avisos/:id/disponible` y admin de usuarios (`GET /usuarios`, `PATCH /usuarios/:id/rol`). Jona: seed y colección Thunder. Pendiente: invitar a Jona al repo (https://github.com/MiguelAm14/roomies-laguna). Jona crea la instancia en OCI.
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -40,7 +40,7 @@ Plantilla:
 - [x] Repo con `.gitignore` y `.env.example` (backend y frontend)
 - [x] Backend: conexión a Mongo, catálogos, modelos `Usuario` y `Aviso`, `/api/health`
 - [x] Auth: registro, login, `verificarToken`, `soloAdmin`
-- [ ] CRUD de avisos (`GET`, `GET /:id`, `POST`, `PUT`, `DELETE` solo admin) con filtros y orden
+- [x] CRUD de avisos (`GET`, `GET /:id`, `POST`, `PUT`, `DELETE` solo admin) con filtros y orden
 - [x] Middleware `notFound` y `errorHandler`
 - [ ] Frontend: Router, `services/api.js`, AuthContext
 - [ ] Páginas: Inicio, Listado (loading / error / vacío), Detalle, Publicar, Login, Registro, 404
@@ -53,7 +53,7 @@ Plantilla:
 - [ ] Chips de características (publicar y filtrar, orden por relevancia)
 - [ ] Contacto con sesión + tiras de WhatsApp (`/avisos/:id/contacto`)
 - [ ] Rentado / Disponible y página Mis avisos
-- [ ] Búsqueda sin importar acentos (`regexSinAcentos`)
+- [x] Búsqueda sin importar acentos (`regexSinAcentos`)
 - [ ] Buscador de Inicio con sugerencias desde 3 letras (`/avisos/sugerencias`)
 - [ ] Admin de usuarios (hacer admin / quitar admin)
 - [ ] Script seed y colección Postman/Thunder
@@ -68,6 +68,14 @@ Plantilla:
 ---
 
 ## Bitácora
+
+### 2026-12-12 · CRUD de avisos (rama `feat/crud-avisos`)
+- **Quién:** Miguel
+- **Nivel:** 1
+- **Hecho:** `GET /api/avisos` (solo disponibles; filtros `q`, `municipio`, `colonia`, `tipo`, `rentaMin`, `rentaMax`, `amueblado`, `etiquetas`; orden `recientes`, `precio_asc`, `precio_desc` y `relevancia`, que se usa sola si vienen etiquetas), `GET /:id`, `POST` (con sesión; ignora `creadoPor` y `disponible` del body), `PUT` (solo dueño) y `DELETE` (solo admin). `regexSinAcentos` para `q` y `colonia`. Mensajes en español cuando `renta` o `amueblado` no tienen el tipo correcto (opción `cast` del esquema).
+- **Archivos:** `backend/src/controllers/avisoController.js`, `backend/src/routes/avisoRoutes.js`, `backend/src/utils/regexSinAcentos.js`, `backend/src/models/Aviso.js`, `backend/src/app.js`
+- **Cómo probar:** `npm run dev` en `backend/`; `curl.exe "http://localhost:3000/api/avisos?q=tecnologico"` y los ejemplos de crear y editar al final de `docs/API.md`.
+- **Pendiente / problemas:** Nada. Probado con Mongo en una base aparte (42 casos): cada filtro y su combinación, los 4 órdenes, búsqueda sin acentos, rentado fuera del listado pero visible en el detalle, `telefono` nunca en listado ni detalle, validaciones 400, permisos 401/403 y 404.
 
 ### 2026-12-12 · Auth (rama `feat/auth`)
 - **Quién:** Miguel
