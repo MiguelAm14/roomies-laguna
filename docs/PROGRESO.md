@@ -1,0 +1,110 @@
+# Progreso — Hospedaje y roomies
+
+Bitácora del proyecto. El agente **lee este archivo al empezar** para saber dónde va el trabajo y **agrega una entrada al terminar cada tarea**.
+
+## Cómo registrar
+
+- Entradas **de la más nueva a la más vieja** (la nueva va hasta arriba de la bitácora).
+- Una entrada por tarea terminada (o por sesión de trabajo si fueron varias cosas chicas).
+- Corto: lo que hizo, en qué archivos, cómo probarlo y qué falta. Nada de explicaciones largas.
+- "Quién" es el integrante que pidió o hizo la tarea (Miguel o Jona). Sin menciones a IA.
+- Si algo quedó a medias o falla, se anota en **Pendiente / problemas**; no se oculta.
+- Al terminar algo de la lista de estado, se marca `[x]`.
+
+Plantilla:
+
+```md
+### AAAA-MM-DD · Título corto de la tarea
+- **Quién:** Miguel
+- **Nivel:** 1
+- **Hecho:** qué se implementó o cambió.
+- **Archivos:** `backend/src/...`, `frontend/src/...`
+- **Cómo probar:** comando, endpoint o página.
+- **Pendiente / problemas:** lo que falta o falla (o "Nada").
+```
+
+---
+
+## Siguiente paso
+
+**Día 1:** Miguel hace el primer commit, sube el repo a GitHub e invita a Jona. Luego arranca el backend de nivel 1: `config/db.js`, `config/catalogos.js`, `app.js` + `server.js` con `/api/health`, modelos, `notFound`/`errorHandler`, auth y CRUD de avisos. Jona crea la instancia en OCI.
+
+> Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
+
+---
+
+## Estado general
+
+### Nivel 1 (rúbrica)
+
+- [x] Repo con `.gitignore` y `.env.example` (backend y frontend)
+- [ ] Backend: conexión a Mongo, catálogos, modelos `Usuario` y `Aviso`, `/api/health`
+- [ ] Auth: registro, login, `verificarToken`, `soloAdmin`
+- [ ] CRUD de avisos (`GET`, `GET /:id`, `POST`, `PUT`, `DELETE` solo admin) con filtros y orden
+- [ ] Middleware `notFound` y `errorHandler`
+- [ ] Frontend: Router, `services/api.js`, AuthContext
+- [ ] Páginas: Inicio, Listado (loading / error / vacío), Detalle, Publicar, Login, Registro, 404
+- [ ] Botón Eliminar visible solo para admin
+- [ ] Despliegue en OCI: Mongo, PM2, Nginx, acceso por IP pública
+- [ ] README (instalación local, OCI, endpoints, usuarios de prueba, quién hizo qué)
+
+### Nivel 2 (núcleo)
+
+- [ ] Chips de características (publicar y filtrar, orden por relevancia)
+- [ ] Contacto con sesión + tiras de WhatsApp (`/avisos/:id/contacto`)
+- [ ] Rentado / Disponible y página Mis avisos
+- [ ] Búsqueda sin importar acentos (`regexSinAcentos`)
+- [ ] Buscador de Inicio con sugerencias desde 3 letras (`/avisos/sugerencias`)
+- [ ] Admin de usuarios (hacer admin / quitar admin)
+- [ ] Script seed y colección Postman/Thunder
+
+### Nivel 3 (si sobra tiempo)
+
+- [ ] Imágenes con multer + galería en el detalle
+- [ ] Guardados
+- [ ] Pantalla para editar aviso
+- [ ] Mapa con OpenStreetMap
+
+---
+
+## Bitácora
+
+### 2026-12-12 · Proyecto y repositorio inicializados
+- **Quién:** Miguel
+- **Nivel:** 1
+- **Hecho:** `git init` (rama `main`) con `.gitignore` en la raíz. Backend con `package.json` (ESM, scripts `dev`/`start`/`seed`) y dependencias: express 5, mongoose, bcrypt, jsonwebtoken, dotenv, cors, morgan y nodemon. Frontend con la plantilla React de Vite (sin la demo) y `react-router` 7; `index.css` con los tokens de `docs/UI.md`. `.env.example` en los dos.
+- **Archivos:** `.gitignore`, `backend/package.json`, `backend/.env.example`, `frontend/package.json`, `frontend/.env.example`, `frontend/index.html`, `frontend/src/App.jsx`, `frontend/src/index.css`
+- **Cómo probar:** `npm install` en `backend/` y `frontend/`; en `frontend/`, `npm run dev` (abre en `localhost:5173`) y `npm run build`.
+- **Pendiente / problemas:** falta el primer commit, crear el repo en GitHub e invitar a Jona. El backend aún no tiene `src/` (`npm run dev` no arranca hasta crear `server.js`, que es la siguiente tarea).
+
+### 2026-12-12 · Documentos movidos a `docs/`
+- **Quién:** Miguel
+- **Nivel:** —
+- **Hecho:** la carpeta del proyecto pasa a llamarse `roomies-laguna`. `CLAUDE.md` se queda en la raíz y los demás documentos van en `docs/`; se actualizaron todas las rutas.
+- **Archivos:** `CLAUDE.md`, `docs/REQUISITOS_PROYECTO_FINAL.md`, `docs/API.md`, `docs/UI.md`, `docs/PROGRESO.md`
+- **Cómo probar:** —
+- **Pendiente / problemas:** borrar la carpeta vieja `D:\dev\FS1` cuando se confirme que todo está en `roomies-laguna`.
+
+### 2026-12-12 · Revisión de los documentos para el agente
+- **Quién:** Miguel
+- **Nivel:** —
+- **Hecho:** se agregaron guía de lectura por tarea, comandos y scripts, "terminado cuando", manejo de errores (`crearError` + `errorHandler`), `services/api.js` base, seed completo, organización del CSS, selector de tipo y orden en el listado, pantalla Editar. Se ajustó a Express 5 y React Router 7.
+- **Archivos:** `CLAUDE.md`, `docs/REQUISITOS_PROYECTO_FINAL.md`, `docs/API.md`, `docs/UI.md`, `docs/PROGRESO.md`
+- **Cómo probar:** —
+- **Pendiente / problemas:** Nada.
+
+### 2026-12-12 · Búsqueda sin acentos y sugerencias (documentación)
+- **Quién:** Miguel
+- **Nivel:** 2
+- **Hecho:** se definió `regexSinAcentos()` (probada en Node) y el endpoint `GET /avisos/sugerencias` (desde 3 letras, máximo 6). Se documentó el componente `BuscadorSugerencias`.
+- **Archivos:** `docs/REQUISITOS_PROYECTO_FINAL.md`, `docs/API.md`, `docs/UI.md`
+- **Cómo probar:** aún no hay código.
+- **Pendiente / problemas:** implementarlo en el backend (día 1) y frontend (día 2).
+
+### 2026-12-12 · Diseño y documentación base
+- **Quién:** Miguel
+- **Nivel:** —
+- **Hecho:** requisitos, decisiones del equipo, contrato de la API, estilo "volante limpio" con lienzo final de todas las pantallas, reglas del agente. Catálogo reducido a 5 municipios; localidades como El Coyote van en "Colonia o localidad".
+- **Archivos:** `docs/REQUISITOS_PROYECTO_FINAL.md`, `docs/API.md`, `docs/UI.md`, `CLAUDE.md`, `docs/PROGRESO.md`
+- **Cómo probar:** —
+- **Pendiente / problemas:** llenar repo e IP en los requisitos; Jona define las contraseñas del seed (no subir contraseñas reales).

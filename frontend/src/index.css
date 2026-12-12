@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap");
+
+:root {
+  /* Colores */
+  --blanco: #FFFFFF;      /* fondo de todo */
+  --tinta: #17181C;       /* texto principal y bordes */
+  --azul: #1E3A8A;        /* títulos de avisos, enlaces, botón principal, chip activo */
+  --amarillo: #F5E64A;    /* marcatexto: precio, logo, botón Buscar */
+  --gris-borde: #9AA3B2;  /* bordes de inputs, líneas punteadas de las tiras */
+  --gris-texto: #4B5563;  /* texto secundario (notas, "Publicado por…") */
+  --gris-fondo: #DDE2EA;  /* espacio de foto mientras carga */
+  --rojo: #B42318;        /* solo mensajes de error */
+
+  /* Tipografía */
+  --fuente: "Bricolage Grotesque", system-ui, sans-serif;
+
+  /* Bordes y medidas */
+  --borde: 2px solid var(--tinta);
+  --ancho-max: 1180px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--tinta);
+  background: var(--blanco);
+}
+a { color: var(--azul); }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }

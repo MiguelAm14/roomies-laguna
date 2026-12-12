@@ -1,0 +1,25 @@
+# Dependencias y compilados
+node_modules/
+dist/
+
+# Variables de entorno (solo se sube .env.example)
+.env
+.env.*
+!.env.example
+
+# Imágenes subidas por los usuarios
+backend/uploads/
+
+# Logs
+*.log
+logs/
+
+# Editor y sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Configuración local del agente
+.claude/settings.local.json
