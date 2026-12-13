@@ -87,8 +87,9 @@ Los crea `npm run seed`. Son cuentas de demo, no contraseñas reales.
 |---|---|---|
 | `admin@roomies.mx` | admin | `admin123` |
 | `usuario@roomies.mx` | usuario | `usuario123` |
+| `nuevo@roomies.mx` | usuario | `nuevo123` |
 
-El seed se puede correr varias veces: crea o actualiza estos 2 usuarios (busca por correo, no duplica) y vuelve a crear solo los avisos de `usuario@roomies.mx`. Los usuarios y avisos que haya creado otra gente no se tocan.
+El seed se puede correr varias veces: crea o actualiza estos 3 usuarios (busca por correo, no duplica), vuelve a crear solo los avisos de `usuario@roomies.mx` y deja a `nuevo@roomies.mx` sin avisos, para probar la app como alguien que solo busca. Los usuarios y avisos que haya creado otra gente no se tocan.
 
 ## Scripts
 

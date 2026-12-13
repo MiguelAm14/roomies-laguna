@@ -10,6 +10,8 @@ import Aviso from "./models/Aviso.js";
 const USUARIOS = [
   { nombre: "Admin Roomies", email: "admin@roomies.mx", password: "admin123", rol: "admin" },
   { nombre: "Usuario Demo", email: "usuario@roomies.mx", password: "usuario123", rol: "usuario" },
+  // Sin avisos: para probar la app como alguien que solo busca
+  { nombre: "Usuario Nuevo", email: "nuevo@roomies.mx", password: "nuevo123", rol: "usuario" },
 ];
 
 const AVISOS = [
@@ -92,16 +94,18 @@ for (const datos of USUARIOS) {
   usuarios.push(await guardarUsuario(datos));
 }
 const usuarioDemo = usuarios[1];
+const usuarioNuevo = usuarios[2];
 
-// Solo se reemplazan los avisos del usuario de prueba; los de otros usuarios no se tocan.
-// Si tenían fotos, se borran también ("/uploads/x.jpg" → "uploads/x.jpg").
-const anteriores = await Aviso.find({ creadoPor: usuarioDemo._id });
+// Se borran los avisos de los dos usuarios de prueba (así "nuevo" vuelve a quedar sin avisos);
+// los de otros usuarios no se tocan. Si tenían fotos, se borran también ("/uploads/x.jpg" → "uploads/x.jpg").
+const deUsuariosDePrueba = { creadoPor: { $in: [usuarioDemo._id, usuarioNuevo._id] } };
+const anteriores = await Aviso.find(deUsuariosDePrueba);
 for (const aviso of anteriores) {
   for (const ruta of aviso.imagenes) {
     await rm(ruta.slice(1), { force: true });
   }
 }
-await Aviso.deleteMany({ creadoPor: usuarioDemo._id });
+await Aviso.deleteMany(deUsuariosDePrueba);
 await Aviso.insertMany(AVISOS.map((aviso) => ({ ...aviso, creadoPor: usuarioDemo._id })));
 
 console.log(`Seed listo: ${usuarios.length} usuarios y ${AVISOS.length} avisos de prueba`);
