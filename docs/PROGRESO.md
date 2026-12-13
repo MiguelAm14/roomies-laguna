@@ -27,9 +27,10 @@ Plantilla:
 
 ## Siguiente paso
 
-**Frontend nivel 2 listo (rama `feat/frontend-nivel-2`, sin commit todavía).** Falta: commit, PR y merge a `main`, y que Jona actualice el servidor de OCI.
-
-Después, según la regla 9: que todo funcione de punta a punta en OCI y terminar el README (despliegue en OCI, endpoints y quién hizo qué). Pendiente del equipo: la colección de Postman/Thunder. El nivel 3 (imágenes, guardados, editar aviso y mapa) solo cuando todo lo anterior ya funcione en OCI.
+**Niveles 1 y 2 completos en `main` (PR #7) y README terminado (sin commit todavía).** Falta:
+1. Jona actualiza el servidor de OCI y prueba el flujo completo desde el dominio (login, listar, crear, WhatsApp, Mis avisos, admin). Si sus pasos reales difieren de la sección "Despliegue en OCI" del README, hay que corregirla.
+2. Colección de Postman/Thunder (Jona).
+3. Nivel 3 (imágenes, guardados, editar aviso, mapa): por la regla 9, cuando lo anterior funcione en OCI o si el equipo decide adelantarlo.
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -48,7 +49,7 @@ Después, según la regla 9: que todo funcione de punta a punta en OCI y termina
 - [x] Páginas: Inicio, Listado (loading / error / vacío), Detalle, Publicar, Login, Registro, 404
 - [x] Botón Eliminar visible solo para admin
 - [ ] Despliegue en OCI: Mongo, PM2, Nginx, acceso por IP pública
-- [ ] README (instalación local, OCI, endpoints, usuarios de prueba, quién hizo qué)
+- [x] README (instalación local, OCI, endpoints, usuarios de prueba, quién hizo qué)
 
 ### Nivel 2 (núcleo)
 
@@ -71,6 +72,14 @@ Después, según la regla 9: que todo funcione de punta a punta en OCI y termina
 ---
 
 ## Bitácora
+
+### 2026-12-13 · README terminado
+- **Quién:** Miguel
+- **Nivel:** 1
+- **Hecho:** README completo: qué hace la app, dominio e IP de OCI, requisitos, instalación local, variables de entorno, usuarios de prueba, scripts, tabla de endpoints con filtros y pruebas con curl, despliegue en OCI paso a paso (dependencias, `.env`, seed, PM2 desde `backend/`, configuración de Nginx, SELinux, redeploy y túnel SSH si falla el puerto 80), estructura y quién hizo qué.
+- **Archivos:** `README.md`
+- **Cómo probar:** leerlo en GitHub. Los pasos locales ya se probaron. Los de OCI salen de la guía de la sección 8 de los requisitos.
+- **Pendiente / problemas:** confirmar con Jona el usuario SSH de la instancia (en el README dice `<usuario>`), la ruta de Nginx y el nombre del archivo `.conf` que usó en el servidor. La fila de Jona en "Equipo" debe completarse con la colección de Thunder cuando exista.
 
 ### 2026-12-13 · Frontend nivel 2 (rama `feat/frontend-nivel-2`)
 - **Quién:** Miguel
