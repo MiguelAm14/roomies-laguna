@@ -27,7 +27,12 @@ Plantilla:
 
 ## Siguiente paso
 
-**Backend de niveles 1 y 2 terminado.** Siguiente (día 2): frontend nivel 1 en su propia rama: Router, `services/api.js`, AuthContext, Login/Registro, Listado con filtros en la URL, Detalle, Publicar y 404. Jona: seed (`npm run seed`) y colección Thunder, y primer despliegue en OCI. Pendiente: invitar a Jona al repo (https://github.com/MiguelAm14/roomies-laguna). Jona crea la instancia en OCI.
+**Configuración para OCI lista (rama `chore/config-despliegue`).** Pendientes que pidió Jona:
+1. **Seed:** decidir si borra todo (como dice la sección "Datos de ejemplo" de `docs/REQUISITOS_PROYECTO_FINAL.md`) o hace upsert de usuarios y solo recrea los avisos del usuario de prueba. Luego escribir `backend/src/seed.js` y poner las contraseñas en el README.
+2. **Merge** del PR a `main` antes de las 8:00 PM del 2026-12-13 y mandarle a Jona el resumen (repo, puerto, BD, `.env`, usuarios).
+3. Invitar a Jona al repo (es privado).
+
+Después: frontend nivel 1 (Router, AuthContext, Login/Registro, Listado, Detalle, Publicar, 404). `services/api.js` ya existe.
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -68,6 +73,14 @@ Plantilla:
 ---
 
 ## Bitácora
+
+### 2026-12-13 · Configuración para despliegue en OCI (rama `chore/config-despliegue`)
+- **Quién:** Miguel (tareas OPS-06, OPS-07, OPS-10 y OPS-11 que pidió Jona)
+- **Nivel:** 1
+- **Hecho:** la API se detiene con un mensaje claro si falta `MONGODB_URI` o `JWT_SECRET`. `VITE_API_URL=/api` (ruta relativa) y proxy de Vite `/api` → `localhost:3000`. `services/api.js` con una función por endpoint: manda `Bearer`; con 401 y token borra la sesión y manda a `/login`; con 403 lanza el mensaje de la API. Borrador del README (requisitos, instalación local, variables, usuarios de prueba, scripts).
+- **Archivos:** `backend/src/server.js`, `frontend/vite.config.js`, `frontend/.env.example`, `frontend/src/services/api.js`, `docs/API.md` (sección "Uso desde el frontend"), `README.md`
+- **Cómo probar:** `npm start` en `backend/` y `npm run dev` en `frontend/`; `curl.exe http://localhost:5173/api/health` → `{"status":"ok"}` (pasa por el proxy). Sin `.env`, `node src/server.js` dice qué variable falta y sale con código 1. `npm run build` compila sin errores.
+- **Pendiente / problemas:** `seed.js` no existe todavía (falta decidir si borra o hace upsert; ver "Siguiente paso"). Las contraseñas de prueba del README dicen "pendiente". README sin guía de OCI, endpoints ni "quién hizo qué". `docs/REQUISITOS_PROYECTO_FINAL.md` (sección 3) todavía muestra `VITE_API_URL=http://localhost:3000/api`; no se cambió porque ese archivo solo se edita si se pide.
 
 ### 2026-12-12 · Backend nivel 2 (rama `feat/backend-nivel-2`)
 - **Quién:** Miguel
