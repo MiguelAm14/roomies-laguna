@@ -1,7 +1,37 @@
+import { mkdir, writeFile, rm } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import Aviso from "../models/Aviso.js";
+import Usuario from "../models/Usuario.js";
 import { MUNICIPIOS } from "../config/catalogos.js";
 import { crearError } from "../utils/crearError.js";
 import { regexSinAcentos } from "../utils/regexSinAcentos.js";
+
+// Carpeta relativa a backend/ (la API siempre se arranca desde ahí)
+const CARPETA_UPLOADS = "uploads";
+const EXTENSIONES = { "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp" };
+
+// Escribe en disco las fotos que multer dejó en memoria y regresa sus rutas públicas
+async function guardarImagenes(archivos = []) {
+  if (archivos.length === 0) return [];
+  await mkdir(CARPETA_UPLOADS, { recursive: true });
+
+  const rutas = [];
+  for (const archivo of archivos) {
+    // Nombre al azar con la extensión según su tipo (no se usa el nombre que mandó el usuario)
+    const nombre = `${randomUUID()}${EXTENSIONES[archivo.mimetype]}`;
+    await writeFile(`${CARPETA_UPLOADS}/${nombre}`, archivo.buffer);
+    rutas.push(`/uploads/${nombre}`);
+  }
+  return rutas;
+}
+
+// Con fotos, el formulario llega como multipart y etiquetas viene como texto: "Pet friendly,Céntrico"
+function leerEtiquetas(etiquetas) {
+  if (typeof etiquetas === "string") {
+    return etiquetas.split(",").filter((etiqueta) => etiqueta !== "");
+  }
+  return etiquetas;
+}
 
 // "relevancia" ordena primero por fecha y luego, en JavaScript, por etiquetas coincidentes
 const ORDENES = {
@@ -113,7 +143,7 @@ export async function crearAviso(req, res) {
   // Solo los campos editables: creadoPor sale del token y disponible inicia en true
   const { titulo, descripcion, tipo, municipio, colonia, renta, amueblado, etiquetas, telefono } = req.body || {};
 
-  const aviso = await Aviso.create({
+  const aviso = new Aviso({
     titulo,
     descripcion,
     tipo,
@@ -121,10 +151,15 @@ export async function crearAviso(req, res) {
     colonia,
     renta,
     amueblado,
-    etiquetas,
+    etiquetas: leerEtiquetas(etiquetas),
     telefono,
     creadoPor: req.usuario.id,
   });
+
+  // Primero se valida: si algo está mal, no se guarda ninguna foto
+  await aviso.validate();
+  aviso.imagenes = await guardarImagenes(req.files);
+  await aviso.save();
 
   res.status(201).json(aviso);
 }
@@ -177,5 +212,37 @@ export async function cambiarDisponible(req, res) {
 export async function eliminarAviso(req, res) {
   const aviso = await Aviso.findByIdAndDelete(req.params.id);
   if (!aviso) throw crearError(404, "Aviso no encontrado");
+
+  // También se borran sus fotos ("/uploads/x.jpg" → "uploads/x.jpg"); force: no falla si ya no existe
+  for (const ruta of aviso.imagenes) {
+    await rm(ruta.slice(1), { force: true });
+  }
+
   res.json({ message: "Aviso eliminado" });
+}
+
+// Interruptor: si el aviso no estaba guardado lo agrega; si ya estaba, lo quita
+export async function alternarGuardado(req, res) {
+  const aviso = await Aviso.findById(req.params.id);
+  if (!aviso) throw crearError(404, "Aviso no encontrado");
+
+  const usuario = await Usuario.findById(req.usuario.id);
+  const yaEstaba = usuario.guardados.some((id) => id.toString() === req.params.id);
+  if (yaEstaba) {
+    usuario.guardados.pull(aviso._id);
+  } else {
+    usuario.guardados.push(aviso._id);
+  }
+  await usuario.save();
+
+  res.json({ guardado: !yaEstaba });
+}
+
+// Avisos guardados, incluidos los rentados. Los que el admin eliminó ya no existen y populate los quita.
+export async function obtenerGuardados(req, res) {
+  const usuario = await Usuario.findById(req.usuario.id).populate({
+    path: "guardados",
+    populate: { path: "creadoPor", select: "nombre" },
+  });
+  res.json(usuario.guardados.reverse()); // el último que guardó, primero
 }

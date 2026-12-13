@@ -49,6 +49,15 @@
   line-height: 1.6;
 }
 
+.tarjeta-fotos {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--azul);
+}
+
 @media (max-width: 767px) {
   .tarjeta-titulo {
     font-size: 22px;

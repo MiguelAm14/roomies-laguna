@@ -78,6 +78,9 @@ function MisAvisos() {
                 >
                   {aviso.disponible ? "Marcar como rentado" : "Marcar como disponible"}
                 </button>
+                <Link to={`/avisos/${aviso._id}/editar`} className="boton boton-secundario">
+                  Editar
+                </Link>
               </div>
             </li>
           ))}

@@ -48,6 +48,11 @@ function Encabezado() {
                 Mis avisos
               </NavLink>
             )}
+            {usuario && (
+              <NavLink to="/guardados" className="encabezado-enlace" onClick={cerrarMenu}>
+                Guardados
+              </NavLink>
+            )}
             {usuario?.rol === "admin" && (
               <NavLink to="/admin/usuarios" className="encabezado-enlace" onClick={cerrarMenu}>
                 Usuarios

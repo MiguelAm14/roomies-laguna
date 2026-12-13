@@ -5,9 +5,10 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    // En desarrollo, /api va al backend local (en OCI lo hace Nginx)
+    // En desarrollo, /api y las fotos (/uploads) van al backend local (en OCI lo hace Nginx)
     proxy: {
       '/api': 'http://localhost:3000',
+      '/uploads': 'http://localhost:3000',
     },
   },
 })

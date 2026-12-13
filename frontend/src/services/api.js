@@ -39,11 +39,16 @@ export const obtenerSugerencias = (q) => pedir(`/avisos/sugerencias?${new URLSea
 export const obtenerMisAvisos = () => pedir("/avisos/mios");
 export const obtenerAviso = (id) => pedir(`/avisos/${id}`);
 export const obtenerContacto = (id) => pedir(`/avisos/${id}/contacto`);
-export const crearAviso = (aviso) => pedir("/avisos", enviar("POST", aviso));
+// Publicar siempre manda FormData porque puede llevar fotos
+export const crearAviso = (formulario) => pedir("/avisos", { method: "POST", body: formulario });
 export const editarAviso = (id, aviso) => pedir(`/avisos/${id}`, enviar("PUT", aviso));
 export const cambiarDisponible = (id, disponible) =>
   pedir(`/avisos/${id}/disponible`, enviar("PATCH", { disponible }));
 export const eliminarAviso = (id) => pedir(`/avisos/${id}`, { method: "DELETE" });
+
+// Guardados (nivel 3)
+export const obtenerGuardados = () => pedir("/avisos/guardados");
+export const alternarGuardado = (id) => pedir(`/avisos/${id}/guardar`, { method: "POST" });
 
 // Usuarios (admin)
 export const obtenerUsuarios = () => pedir("/usuarios");

@@ -20,6 +20,16 @@ function TarjetaAviso({ aviso }) {
           ))}
         </ul>
       )}
+      {/* En el listado nunca se muestran fotos: solo cuántas tiene */}
+      {aviso.imagenes.length > 0 && (
+        <p className="tarjeta-fotos">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h3l2-3h6l2 3h3v13H4z" fill="none" stroke="currentColor" strokeWidth="2" />
+            <circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
+          {aviso.imagenes.length === 1 ? "1 foto" : `${aviso.imagenes.length} fotos`}
+        </p>
+      )}
     </Link>
   );
 }
