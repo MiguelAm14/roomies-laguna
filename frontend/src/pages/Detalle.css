@@ -1,0 +1,83 @@
+.detalle-volver {
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+/* Dos columnas que se apilan solas cuando no caben */
+.detalle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.detalle-contenido {
+  flex: 999 1 560px;
+}
+
+.detalle-lado {
+  flex: 1 1 320px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.detalle-contenido .etiqueta-rentado {
+  margin-bottom: 8px;
+}
+
+.detalle-ubicacion {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--azul);
+}
+
+.detalle-titulo {
+  margin: 0 0 16px;
+  font-size: 48px;
+}
+
+.detalle-precio {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 0 6px;
+  font-size: 32px;
+  font-weight: 800;
+  background: var(--amarillo);
+}
+
+.detalle-publicado {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--gris-texto);
+}
+
+.detalle-caracteristicas {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.detalle-descripcion {
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.6;
+  white-space: pre-line; /* respeta los saltos de línea que escribió el dueño */
+}
+
+@media (max-width: 767px) {
+  .detalle {
+    gap: 24px;
+  }
+
+  .detalle-titulo {
+    font-size: 32px;
+  }
+
+  .detalle-precio {
+    font-size: 26px;
+  }
+}

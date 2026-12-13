@@ -28,3 +28,108 @@ body {
 }
 a { color: var(--azul); }
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+/* Página completa: el pie queda abajo aunque haya poco contenido */
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+.principal { flex: 1; width: 100%; padding-top: 32px; padding-bottom: 48px; }
+
+h1 { font-size: 40px; font-weight: 800; line-height: 1.1; margin: 0 0 24px; }
+h2 { font-size: 22px; font-weight: 600; line-height: 1.1; }
+
+.contenedor {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+/* Botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 18px;
+  font: inherit;
+  font-size: 16px;
+  text-decoration: none;
+  border: var(--borde);
+  border-radius: 0;
+  cursor: pointer;
+}
+.boton:disabled { cursor: default; opacity: 0.6; }
+.boton-principal { background: var(--azul); border-color: var(--azul); color: var(--blanco); font-weight: 600; }
+.boton-principal:hover { background: #142A66; }
+.boton-buscar { background: var(--amarillo); color: var(--tinta); font-weight: 800; }
+.boton-buscar:hover { background: #E8D832; }
+.boton-secundario { background: var(--blanco); color: var(--tinta); }
+.boton-secundario:hover { background: #F1F3F6; }
+.boton-peligro { background: var(--blanco); color: var(--rojo); border-color: var(--rojo); }
+.boton-peligro:hover { background: #F1F3F6; }
+
+/* Campo de formulario: <label className="campo"> con el texto y el input adentro */
+.campo { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.campo input,
+.campo select,
+.campo textarea {
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 0;
+  background: var(--blanco);
+  color: var(--tinta);
+}
+.campo .campo-invalido { border-color: var(--rojo); }
+.error-campo { color: var(--rojo); font-size: 14px; margin: 0; }
+
+/* Formularios de una columna (Publicar, Entrar, Registro) */
+.formulario { display: flex; flex-direction: column; gap: 20px; }
+
+/* Recuadro centrado de Entrar y Registro */
+.recuadro-auth {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px;
+  border: var(--borde);
+}
+.recuadro-auth h1 { font-size: 30px; }
+.recuadro-auth .formulario + p { margin: 20px 0 0; }
+
+/* Recuadro de error (listado, detalle y formularios) */
+.recuadro-error {
+  border: 2px solid var(--rojo);
+  color: var(--rojo);
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.recuadro-error p { margin: 0; }
+
+.etiqueta-rentado {
+  display: inline-block;
+  background: var(--tinta);
+  color: var(--blanco);
+  font-size: 13px;
+  padding: 2px 8px;
+}
+
+/* Cuadrícula de tarjetas (inicio y listado) */
+.avisos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+  align-items: start; /* cada tarjeta conserva su altura, como volantes */
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (max-width: 767px) {
+  .contenedor { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 20px; }
+  .avisos { grid-template-columns: 1fr; }
+}

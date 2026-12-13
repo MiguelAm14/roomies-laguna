@@ -1,0 +1,47 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 20px;
+  border: var(--borde);
+}
+
+.filtros .campo {
+  flex: 1 1 160px;
+}
+
+.filtros .filtros-texto {
+  flex: 2 1 260px;
+}
+
+/* El botón se alinea con los campos (debajo de las etiquetas) */
+.filtros-boton {
+  margin-top: 21px;
+}
+
+@media (max-width: 767px) {
+  .filtros {
+    display: grid;
+    /* minmax(0, 1fr): deja que los campos se encojan para que quepan en pantallas angostas */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .filtros .campo select,
+  .filtros .campo input {
+    min-width: 0;
+  }
+
+  .filtros-texto,
+  .filtros-renta,
+  .filtros-boton {
+    grid-column: 1 / -1;
+  }
+
+  .filtros-boton {
+    margin-top: 4px;
+  }
+}

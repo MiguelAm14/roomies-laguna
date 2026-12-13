@@ -1,0 +1,41 @@
+.publicar {
+  max-width: 640px;
+}
+
+.publicar-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 16px;
+}
+
+/* La casilla queda a la altura del campo de al lado */
+.publicar-casilla {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 21px;
+  font-size: 16px;
+}
+
+.publicar-casilla input {
+  width: 20px;
+  height: 20px;
+}
+
+.publicar-acciones {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 767px) {
+  .publicar-fila {
+    grid-template-columns: 1fr;
+  }
+
+  .publicar-casilla {
+    margin-top: 0;
+  }
+}

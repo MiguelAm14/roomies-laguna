@@ -1,0 +1,122 @@
+.encabezado {
+  border-bottom: var(--borde);
+}
+
+.encabezado-barra {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 72px;
+}
+
+.encabezado-logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.encabezado-logo span {
+  background: var(--amarillo);
+  padding: 0 4px;
+  margin-left: 2px;
+}
+
+.encabezado-menu-boton {
+  display: none;
+}
+
+.encabezado-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.encabezado-sesion {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.encabezado-enlace,
+.encabezado-salir {
+  color: var(--tinta);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* NavLink pone la clase "active" en el enlace de la página actual */
+.encabezado-enlace.active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.encabezado-salir {
+  min-height: 44px;
+  padding: 0;
+  font-family: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.encabezado-nombre {
+  color: var(--gris-texto);
+}
+
+@media (max-width: 767px) {
+  .encabezado-barra {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    min-height: 64px;
+  }
+
+  .encabezado-menu-boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--tinta);
+    background: var(--blanco);
+    border: var(--borde);
+    cursor: pointer;
+  }
+
+  /* El menú se abre debajo, como lista */
+  .encabezado-nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: 16px;
+  }
+
+  .encabezado-nav.abierto {
+    display: flex;
+  }
+
+  .encabezado-sesion {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .encabezado-enlace,
+  .encabezado-salir,
+  .encabezado-nombre {
+    padding: 12px 0;
+    text-align: left;
+  }
+
+  .encabezado-sesion .boton {
+    margin-top: 8px;
+  }
+}
