@@ -74,6 +74,22 @@ Plantilla:
 
 ## Bitácora
 
+### 2026-12-13 · El mapa incluye el estado
+- **Quién:** Miguel
+- **Nivel:** 3
+- **Hecho:** el enlace "Ver en el mapa" ahora busca "colonia, municipio, estado, México". Antes llevaba a otros estados cuando el nombre se repite: "Centro, Lerdo" abría Toluca y "Centro, Francisco I. Madero" abría Hidalgo. El estado sale de `ESTADO_POR_MUNICIPIO` en `constants/catalogos.js`, que solo usa el frontend.
+- **Archivos:** `frontend/src/constants/catalogos.js`, `frontend/src/pages/Detalle.jsx`
+- **Cómo probar:** abrir el detalle de "Cuarto para estudiante" (Lerdo) y dar clic en "Ver en el mapa": debe abrir Ciudad Lerdo, Durango.
+- **Pendiente / problemas:** Nada. Se probaron en el buscador de OpenStreetMap las 6 colonias del seed: todas caen en su municipio y estado correctos.
+
+### 2026-12-13 · Usuario de prueba sin avisos
+- **Quién:** Miguel
+- **Nivel:** 1
+- **Hecho:** el seed crea un tercer usuario, `nuevo@roomies.mx` / `nuevo123` (rol usuario), sin avisos. Sirve para probar la app como alguien que solo busca: ve Mis avisos vacío y puede guardar avisos y ver el WhatsApp sin ser el dueño. Cada vez que se corre el seed, sus avisos se borran (con sus fotos), así que siempre vuelve a quedar sin avisos.
+- **Archivos:** `backend/src/seed.js`, `README.md`, `docs/REQUISITOS_PROYECTO_FINAL.md` (sección "Datos de ejemplo")
+- **Cómo probar:** `npm run seed` y entrar con `nuevo@roomies.mx` / `nuevo123`. "Mis avisos" sale vacío. Si publica algo y se vuelve a correr el seed, ese aviso desaparece.
+- **Pendiente / problemas:** Nada. Probado: login de los 3 usuarios, contraseña con hash, el aviso de prueba de `nuevo` se borra al correr el seed y los 6 avisos de ejemplo se mantienen.
+
 ### 2026-12-13 · Nivel 3: fotos, guardados, editar y mapa (rama `feat/nivel-3`)
 - **Quién:** Miguel
 - **Nivel:** 3

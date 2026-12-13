@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { obtenerAviso, eliminarAviso, cambiarDisponible, alternarGuardado } from "../services/api.js";
 import { AuthContext } from "../context/AuthContext.jsx";
 import { formatoRenta, haceCuanto } from "../utils/formato.js";
+import { ESTADO_POR_MUNICIPIO } from "../constants/catalogos.js";
 import ContactoTiras from "../components/ContactoTiras.jsx";
 import Galeria from "../components/Galeria.jsx";
 import "./Detalle.css";
@@ -91,8 +92,9 @@ function Detalle() {
   const caracteristicas = aviso.amueblado ? ["Amueblado", ...aviso.etiquetas] : aviso.etiquetas;
   const estaGuardado = usuario?.guardados?.includes(aviso._id);
   // Mapa: se abre OpenStreetMap buscando la colonia (sin librerías ni llamadas desde la app)
+  const estado = ESTADO_POR_MUNICIPIO[aviso.municipio];
   const enlaceMapa = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
-    `${aviso.colonia}, ${aviso.municipio}, México`
+    `${aviso.colonia}, ${aviso.municipio}, ${estado}, México`
   )}`;
 
   return (
