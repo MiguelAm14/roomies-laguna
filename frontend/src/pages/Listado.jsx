@@ -31,7 +31,9 @@ function Listado() {
 
   function buscar(filtros) {
     const orden = searchParams.get("orden");
-    if (orden) filtros.set("orden", orden);
+    // "Más coincidencias" solo tiene sentido con chips activos
+    const sigueValido = orden && (orden !== "relevancia" || filtros.has("etiquetas"));
+    if (sigueValido) filtros.set("orden", orden);
     setSearchParams(filtros);
   }
 
@@ -42,6 +44,9 @@ function Listado() {
   }
 
   const municipio = searchParams.get("municipio");
+  // Con chips activos, el backend ordena por coincidencias si no se pide otro orden
+  const hayChips = searchParams.has("etiquetas");
+  const orden = searchParams.get("orden") || (hayChips ? "relevancia" : "recientes");
   const contador = `${avisos.length} ${avisos.length === 1 ? "aviso" : "avisos"} en ${municipio || "La Laguna"}`;
 
   return (
@@ -76,7 +81,8 @@ function Listado() {
             <p>{contador}</p>
             <label>
               Ordenar por:{" "}
-              <select value={searchParams.get("orden") || "recientes"} onChange={cambiarOrden}>
+              <select value={orden} onChange={cambiarOrden}>
+                {hayChips && <option value="relevancia">Más coincidencias</option>}
                 <option value="recientes">Más recientes</option>
                 <option value="precio_asc">Menor precio</option>
                 <option value="precio_desc">Mayor precio</option>

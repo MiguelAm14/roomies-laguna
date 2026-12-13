@@ -6,6 +6,8 @@ import Inicio from "./pages/Inicio.jsx";
 import Listado from "./pages/Listado.jsx";
 import Detalle from "./pages/Detalle.jsx";
 import Publicar from "./pages/Publicar.jsx";
+import MisAvisos from "./pages/MisAvisos.jsx";
+import Usuarios from "./pages/Usuarios.jsx";
 import Entrar from "./pages/Entrar.jsx";
 import Registro from "./pages/Registro.jsx";
 import NoEncontrado from "./pages/NoEncontrado.jsx";
@@ -27,6 +29,22 @@ function App() {
             }
           />
           <Route path="/avisos/:id" element={<Detalle />} />
+          <Route
+            path="/mis-avisos"
+            element={
+              <RutaProtegida>
+                <MisAvisos />
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/admin/usuarios"
+            element={
+              <RutaProtegida soloAdmin>
+                <Usuarios />
+              </RutaProtegida>
+            }
+          />
           <Route path="/login" element={<Entrar />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="*" element={<NoEncontrado />} />

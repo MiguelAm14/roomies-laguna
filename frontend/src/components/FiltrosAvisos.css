@@ -1,28 +1,39 @@
 .filtros {
+  margin-bottom: 28px;
+}
+
+.filtros-campos {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 16px;
-  margin-bottom: 28px;
   padding: 20px;
   border: var(--borde);
 }
 
-.filtros .campo {
+.filtros-campos > * {
   flex: 1 1 160px;
 }
 
-.filtros .filtros-texto {
+.filtros-campos > .filtros-texto {
   flex: 2 1 260px;
 }
 
 /* El botón se alinea con los campos (debajo de las etiquetas) */
-.filtros-boton {
+.filtros-campos > .filtros-boton {
+  flex: 0 0 auto;
   margin-top: 21px;
 }
 
+.filtros-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
 @media (max-width: 767px) {
-  .filtros {
+  .filtros-campos {
     display: grid;
     /* minmax(0, 1fr): deja que los campos se encojan para que quepan en pantallas angostas */
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -30,18 +41,25 @@
     padding: 16px;
   }
 
-  .filtros .campo select,
-  .filtros .campo input {
+  .filtros-campos select,
+  .filtros-campos input {
     min-width: 0;
   }
 
   .filtros-texto,
   .filtros-renta,
-  .filtros-boton {
+  .filtros-campos > .filtros-boton {
     grid-column: 1 / -1;
   }
 
-  .filtros-boton {
+  .filtros-campos > .filtros-boton {
     margin-top: 4px;
+  }
+
+  /* Chips en una sola fila con scroll horizontal */
+  .filtros-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
   }
 }

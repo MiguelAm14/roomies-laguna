@@ -38,9 +38,22 @@ function Encabezado() {
         </button>
 
         <nav className={menuAbierto ? "encabezado-nav abierto" : "encabezado-nav"}>
-          <NavLink to="/avisos" className="encabezado-enlace" onClick={cerrarMenu}>
-            Buscar
-          </NavLink>
+          <div className="encabezado-enlaces">
+            {/* end: solo se marca en /avisos, no en /avisos/nuevo ni en un detalle */}
+            <NavLink to="/avisos" end className="encabezado-enlace" onClick={cerrarMenu}>
+              Buscar
+            </NavLink>
+            {usuario && (
+              <NavLink to="/mis-avisos" className="encabezado-enlace" onClick={cerrarMenu}>
+                Mis avisos
+              </NavLink>
+            )}
+            {usuario?.rol === "admin" && (
+              <NavLink to="/admin/usuarios" className="encabezado-enlace" onClick={cerrarMenu}>
+                Usuarios
+              </NavLink>
+            )}
+          </div>
 
           <div className="encabezado-sesion">
             {usuario ? (

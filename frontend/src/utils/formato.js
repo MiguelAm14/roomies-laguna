@@ -7,6 +7,7 @@ export function formatoRenta(renta) {
 export function haceCuanto(fecha) {
   const formato = new Intl.RelativeTimeFormat("es-MX", { numeric: "auto" });
   const minutos = Math.round((new Date(fecha) - Date.now()) / 60000);
+  if (minutos > -1) return "hace un momento"; // Intl diría "este minuto"
   if (minutos > -60) return formato.format(minutos, "minute");
 
   const horas = Math.round(minutos / 60);

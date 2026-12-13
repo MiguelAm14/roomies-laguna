@@ -1,0 +1,64 @@
+.contacto {
+  width: 100%;
+  border: var(--borde);
+}
+
+.contacto-texto {
+  padding: 20px;
+}
+
+.contacto-texto p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.contacto .contacto-titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.contacto > .contacto-titulo {
+  padding: 20px;
+}
+
+.contacto-tiras {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 2px dashed var(--gris-borde);
+  border-bottom: 2px dashed var(--gris-borde);
+}
+
+.contacto-tira {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 116px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gris-borde);
+  text-decoration: none;
+}
+
+.contacto-tira + .contacto-tira {
+  border-left: 2px dashed var(--gris-borde);
+}
+
+/* Texto vertical, como las tiras de un volante */
+.contacto-numero {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+.contacto-tira.activa {
+  color: var(--azul);
+}
+
+.contacto-pie {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}

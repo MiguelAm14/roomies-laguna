@@ -1,0 +1,22 @@
+.chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--tinta);
+  white-space: nowrap;
+  background: var(--blanco);
+  border: var(--borde);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #F1F3F6;
+}
+
+.chip.activo {
+  color: var(--blanco);
+  background: var(--azul);
+  border-color: var(--azul);
+}

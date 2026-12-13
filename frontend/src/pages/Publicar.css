@@ -24,6 +24,24 @@
   height: 20px;
 }
 
+.publicar-caracteristicas {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.publicar-caracteristicas legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 13px;
+}
+
+.publicar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .publicar-acciones {
   display: flex;
   align-items: center;

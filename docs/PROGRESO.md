@@ -27,9 +27,9 @@ Plantilla:
 
 ## Siguiente paso
 
-**Frontend nivel 1 listo (rama `feat/frontend-nivel-1`, sin commit todavía).** Falta: commit, PR y merge a `main`, y que Jona redespliegue en OCI.
+**Frontend nivel 2 listo (rama `feat/frontend-nivel-2`, sin commit todavía).** Falta: commit, PR y merge a `main`, y que Jona actualice el servidor de OCI.
 
-Después, frontend nivel 2 en su propia rama: chips (Publicar y Listado, orden "Más coincidencias"), `ContactoTiras` en el detalle (hoy la columna derecha solo tiene "Eliminar aviso" para el admin), Mis avisos con Rentado/Disponible, `BuscadorSugerencias` y la página Usuarios (admin), con sus enlaces en el encabezado.
+Después, según la regla 9: que todo funcione de punta a punta en OCI y terminar el README (despliegue en OCI, endpoints y quién hizo qué). Pendiente del equipo: la colección de Postman/Thunder. El nivel 3 (imágenes, guardados, editar aviso y mapa) solo cuando todo lo anterior ya funcione en OCI.
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -52,12 +52,12 @@ Después, frontend nivel 2 en su propia rama: chips (Publicar y Listado, orden "
 
 ### Nivel 2 (núcleo)
 
-- [ ] Chips de características (publicar y filtrar, orden por relevancia)
-- [ ] Contacto con sesión + tiras de WhatsApp (`/avisos/:id/contacto`)
-- [ ] Rentado / Disponible y página Mis avisos
+- [x] Chips de características (publicar y filtrar, orden por relevancia)
+- [x] Contacto con sesión + tiras de WhatsApp (`/avisos/:id/contacto`)
+- [x] Rentado / Disponible y página Mis avisos
 - [x] Búsqueda sin importar acentos (`regexSinAcentos`)
-- [ ] Buscador de Inicio con sugerencias desde 3 letras (`/avisos/sugerencias`)
-- [ ] Admin de usuarios (hacer admin / quitar admin)
+- [x] Buscador de Inicio con sugerencias desde 3 letras (`/avisos/sugerencias`)
+- [x] Admin de usuarios (hacer admin / quitar admin)
 - [x] Script seed
 - [ ] Colección Postman/Thunder
 
@@ -71,6 +71,22 @@ Después, frontend nivel 2 en su propia rama: chips (Publicar y Listado, orden "
 ---
 
 ## Bitácora
+
+### 2026-12-13 · Frontend nivel 2 (rama `feat/frontend-nivel-2`)
+- **Quién:** Miguel
+- **Nivel:** 2
+- **Hecho:**
+  - **Chips:** componente `Chip`. En la barra de filtros los chips buscan en cuanto se activan ("Amueblado" va como `amueblado=true`). Con chips activos, el orden por defecto es "Más coincidencias", y esa opción desaparece si se quitan. También están en Publicar, como selección múltiple.
+  - **Sugerencias:** `BuscadorSugerencias` en "¿Qué buscas?" (Inicio y Listado), desde 3 letras y 300 ms después de la última tecla. Se maneja con ↑/↓, Enter y Esc. Al elegir una colonia, su nombre queda en el campo de texto y se pone su municipio.
+  - **Contacto:** `ContactoTiras` en el detalle. Sin sesión, el número va oculto y el botón dice "Entrar para ver el WhatsApp" (al entrar regresa al detalle). Con sesión, muestra el número y enlaces a `wa.me`. Si el aviso está rentado, dice "Este lugar ya se rentó.".
+  - **Dueño:** en el detalle ve "Marcar como rentado / disponible" en lugar del contacto.
+  - **Páginas nuevas:** Mis avisos (`/mis-avisos`, incluye los rentados, con su botón debajo de cada tarjeta) y Usuarios (`/admin/usuarios`, solo admin; tabla en escritorio y lista en celular; "Hacer admin / Quitar admin"; la fila propia dice "Tu cuenta").
+  - **Encabezado:** enlaces "Mis avisos" (con sesión) y "Usuarios" (admin).
+  - **Celular:** el detalle se reordena para que el contacto quede después del precio.
+  - **Fecha:** "hace un momento" para fechas de hace menos de un minuto.
+- **Archivos:** `frontend/src/components/` (`Chip`, `BuscadorSugerencias`, `ContactoTiras`, `FiltrosAvisos`, `Encabezado`), `frontend/src/pages/` (`Listado`, `Detalle`, `Publicar`, `MisAvisos`, `Usuarios`), `frontend/src/App.jsx`, `frontend/src/utils/formato.js`, `docs/API.md` (qué hace el frontend al elegir una sugerencia)
+- **Cómo probar:** `npm run seed` y `npm run dev` en `backend/` y en `frontend/`. Escribir "tecno" en "¿Qué buscas?". Activar chips en el listado. Abrir un aviso sin sesión y luego con `admin@roomies.mx` (ve el WhatsApp). Con `usuario@roomies.mx`, entrar a Mis avisos y marcar uno como rentado. Con el admin, entrar a Usuarios.
+- **Pendiente / problemas:** Nada que falle. Se probó en Chrome con 32 casos de nivel 2 y se repitieron los 20 de nivel 1, sin errores en la consola. Se revisó en escritorio y en celular. `lint` y `build` limpios. Cambio de documentación: al elegir una sugerencia de colonia, el frontend busca con `q` (dentro de su municipio) en lugar de `colonia=`, para que la palabra se vea en el campo y se pueda borrar. Ya está anotado en `docs/API.md`.
 
 ### 2026-12-13 · Frontend nivel 1 (rama `feat/frontend-nivel-1`)
 - **Quién:** Miguel
