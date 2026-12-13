@@ -325,11 +325,14 @@ Avisos creados por el usuario actual, **incluidos los rentados**, ordenados del 
 
 **Errores:** `400` validación (el mensaje indica el campo) · `401` sin sesión
 
-> **Nivel 3 (imágenes):** el mismo endpoint acepta `multipart/form-data` con hasta 3 archivos en el campo `imagenes` (JPG/PNG/WEBP, 2 MB c/u). En ese caso `etiquetas` se envía como texto separado por comas.
+> **Nivel 3 (imágenes):** el mismo endpoint acepta `multipart/form-data` con hasta 3 archivos en el campo `imagenes` (JPG/PNG/WEBP, 2 MB c/u). En ese caso `etiquetas` se envía como texto separado por comas (`"Pet friendly,Céntrico"`; vacío = sin etiquetas) y `amueblado` como `"true"` o `"false"`. El frontend siempre publica así, aunque no lleve fotos.
+>
+> - Primero se valida el aviso y solo si pasa se guardan las fotos en `backend/uploads/` con un nombre al azar. En `imagenes` quedan sus rutas: `["/uploads/3f2a….jpg"]`. Express las sirve en `/uploads` (en OCI, Nginx hace proxy de `/uploads/`).
+> - Errores de fotos (`400`): "Las fotos deben ser JPG, PNG o WEBP" · "Cada foto puede pesar máximo 2 MB" · "Puedes subir máximo 3 fotos".
 
 ### `PUT /avisos/:id` · Dueño
 
-Actualiza los campos editables (los mismos de `POST`). `creadoPor` y `disponible` no se cambian por aquí.
+Actualiza los campos editables (los mismos de `POST`), en JSON. `creadoPor`, `disponible` e `imagenes` no se cambian por aquí: las fotos se eligen al publicar.
 
 **200**: el aviso actualizado.
 
@@ -434,7 +437,8 @@ async function pedir(ruta, opciones = {}) {
 
 export const obtenerAvisos = (filtros) => pedir(`/avisos?${new URLSearchParams(filtros)}`);
 export const obtenerAviso = (id) => pedir(`/avisos/${id}`);
-export const crearAviso = (aviso) => pedir("/avisos", { method: "POST", body: JSON.stringify(aviso) });
+// Publicar siempre manda FormData (campos y fotos); ver POST /avisos
+export const crearAviso = (formulario) => pedir("/avisos", { method: "POST", body: formulario });
 // ...una función igual de corta por cada endpoint de la tabla
 ```
 

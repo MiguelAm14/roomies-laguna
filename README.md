@@ -14,6 +14,9 @@ Proyecto final de Desarrollo Web FullStack I (tema #14). Avisos de cuartos, depa
 - Detalle del aviso. El WhatsApp solo se ve con sesión iniciada, en las "tiras" del recuadro de contacto.
 - Registro e inicio de sesión. Cualquier usuario publica avisos y, en **Mis avisos**, los marca como *Rentado* o *Disponible*.
 - Roles: solo el **admin** elimina avisos y puede hacer admin a otro usuario (página **Usuarios**).
+- Fotos opcionales (hasta 3 por aviso) que se ven en la galería del detalle; en el listado la tarjeta solo dice "3 fotos".
+- Con sesión se pueden **guardar** avisos (página **Guardados**) y el dueño puede **editar** su aviso.
+- Enlace "Ver en el mapa" que abre OpenStreetMap con la colonia del aviso.
 
 ## Requisitos
 
@@ -109,12 +112,14 @@ Base: `/api`. El contrato completo, con cuerpos, respuestas y errores, está en 
 | GET | `/avisos` | Público | Listado de avisos disponibles con filtros y orden |
 | GET | `/avisos/sugerencias?q=` | Público | Sugerencias de municipios y colonias (desde 3 letras) |
 | GET | `/avisos/mios` | Con sesión | Mis avisos, incluidos los rentados |
+| GET | `/avisos/guardados` | Con sesión | Avisos que guardé |
 | GET | `/avisos/:id` | Público | Detalle de un aviso (sin teléfono) |
 | GET | `/avisos/:id/contacto` | Con sesión | WhatsApp del aviso |
-| POST | `/avisos` | Con sesión | Publicar un aviso |
-| PUT | `/avisos/:id` | Dueño | Editar un aviso |
+| POST | `/avisos` | Con sesión | Publicar un aviso (JSON, o `multipart/form-data` con hasta 3 fotos en `imagenes`) |
+| PUT | `/avisos/:id` | Dueño | Editar un aviso (las fotos no cambian) |
 | PATCH | `/avisos/:id/disponible` | Dueño | Marcar como rentado o disponible |
-| DELETE | `/avisos/:id` | Admin | Eliminar un aviso |
+| POST | `/avisos/:id/guardar` | Con sesión | Guardar o quitar de guardados (interruptor) |
+| DELETE | `/avisos/:id` | Admin | Eliminar un aviso y sus fotos |
 | GET | `/usuarios` | Admin | Lista de usuarios |
 | PATCH | `/usuarios/:id/rol` | Admin | Hacer admin o quitar admin |
 
@@ -132,7 +137,9 @@ curl "http://localhost:3000/api/avisos?municipio=Torre%C3%B3n&rentaMax=3500"
 
 ## Despliegue en OCI
 
-La app corre en una sola instancia: MongoDB, la API con PM2 en el puerto 3000 y Nginx en el 80. Nginx sirve el frontend compilado y manda `/api/` a la API, así que el navegador solo habla con el puerto 80.
+La app corre en una sola instancia: MongoDB, la API con PM2 en el puerto 3000 y Nginx en el 80. Nginx sirve el frontend compilado y manda `/api/` y `/uploads/` (las fotos) a la API, así que el navegador solo habla con el puerto 80.
+
+Las fotos que suben los usuarios se guardan en `backend/uploads/`. Esa carpeta no está en Git: `git pull` no la toca, pero si se borra el repo del servidor se pierden las fotos.
 
 ### 1. Instancia y dependencias (una sola vez)
 
@@ -196,6 +203,11 @@ server {
         proxy_pass http://127.0.0.1:3000;
         proxy_set_header Host $host;
         proxy_set_header Authorization $http_authorization;
+        client_max_body_size 10M;   # hasta 3 fotos de 2 MB (por defecto Nginx solo acepta 1 MB)
+    }
+
+    location /uploads/ {             # fotos de los avisos
+        proxy_pass http://127.0.0.1:3000;
     }
 
     location / {
@@ -211,7 +223,7 @@ sudo systemctl reload nginx
 sudo setsebool -P httpd_can_network_connect 1
 ```
 
-Comprobar: `curl http://23130563.fs1.jcarlos19.com/api/health` → `{"status":"ok"}`, y abrir el dominio en el navegador.
+Comprobar: `curl http://23130563.fs1.jcarlos19.com/api/health` → `{"status":"ok"}`, y abrir el dominio en el navegador. Para las fotos: publicar un aviso con una foto y ver que aparece en su detalle (si Nginx responde `413`, falta `client_max_body_size`).
 
 ### Actualizar el servidor (redeploy)
 
@@ -247,5 +259,5 @@ docs/           requisitos, contrato de la API, guía de UI y bitácora del proy
 
 | Integrante | Qué hizo |
 |---|---|
-| Miguel | Backend (modelos, auth con JWT, CRUD de avisos con filtros y búsqueda sin acentos, sugerencias, roles), frontend (páginas, componentes y estilos), script seed, configuración por `.env` y este README |
+| Miguel | Backend (modelos, auth con JWT, CRUD de avisos con filtros y búsqueda sin acentos, sugerencias, roles, fotos con multer y guardados), frontend (páginas, componentes y estilos), script seed, configuración por `.env` y este README |
 | Jona | Integración y despliegue: instancia en Oracle Cloud, MongoDB, Node, PM2, Nginx y dominio |

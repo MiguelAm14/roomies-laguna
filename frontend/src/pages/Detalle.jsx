@@ -1,14 +1,15 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { obtenerAviso, eliminarAviso, cambiarDisponible } from "../services/api.js";
+import { obtenerAviso, eliminarAviso, cambiarDisponible, alternarGuardado } from "../services/api.js";
 import { AuthContext } from "../context/AuthContext.jsx";
 import { formatoRenta, haceCuanto } from "../utils/formato.js";
 import ContactoTiras from "../components/ContactoTiras.jsx";
+import Galeria from "../components/Galeria.jsx";
 import "./Detalle.css";
 
 function Detalle() {
   const { id } = useParams();
-  const { usuario } = useContext(AuthContext);
+  const { usuario, actualizarGuardados } = useContext(AuthContext);
   const navigate = useNavigate();
   const [aviso, setAviso] = useState(null);
   const [cargando, setCargando] = useState(true);
@@ -58,6 +59,21 @@ function Detalle() {
     }
   }
 
+  // Guardar / Quitar de guardados: la API responde cómo quedó y se actualiza la lista de la sesión
+  async function cambiarGuardado() {
+    setOcupado(true);
+    setErrorAccion("");
+    try {
+      const respuesta = await alternarGuardado(id);
+      const guardados = usuario.guardados || [];
+      actualizarGuardados(respuesta.guardado ? [...guardados, id] : guardados.filter((guardado) => guardado !== id));
+    } catch (err) {
+      setErrorAccion(err.message);
+    } finally {
+      setOcupado(false);
+    }
+  }
+
   if (cargando) return <p>Cargando aviso…</p>;
 
   if (error) {
@@ -73,6 +89,11 @@ function Detalle() {
   const esDueno = usuario && aviso.creadoPor?._id === usuario._id;
   // "Amueblado" no es etiqueta en la BD, pero en el detalle se muestra junto con las demás
   const caracteristicas = aviso.amueblado ? ["Amueblado", ...aviso.etiquetas] : aviso.etiquetas;
+  const estaGuardado = usuario?.guardados?.includes(aviso._id);
+  // Mapa: se abre OpenStreetMap buscando la colonia (sin librerías ni llamadas desde la app)
+  const enlaceMapa = `https://www.openstreetmap.org/search?query=${encodeURIComponent(
+    `${aviso.colonia}, ${aviso.municipio}, México`
+  )}`;
 
   return (
     <>
@@ -97,12 +118,23 @@ function Detalle() {
           {esDueno ? (
             <div className="detalle-dueno">
               <p>Este aviso es tuyo.</p>
-              <button type="button" className="boton boton-secundario" onClick={cambiarDisponibilidad} disabled={ocupado}>
-                {aviso.disponible ? "Marcar como rentado" : "Marcar como disponible"}
-              </button>
+              <div className="detalle-dueno-acciones">
+                <button type="button" className="boton boton-secundario" onClick={cambiarDisponibilidad} disabled={ocupado}>
+                  {aviso.disponible ? "Marcar como rentado" : "Marcar como disponible"}
+                </button>
+                <Link to={`/avisos/${aviso._id}/editar`} className="boton boton-secundario">
+                  Editar
+                </Link>
+              </div>
             </div>
           ) : (
             <ContactoTiras aviso={aviso} />
+          )}
+
+          {usuario && !esDueno && (
+            <button type="button" className="boton boton-secundario" onClick={cambiarGuardado} disabled={ocupado}>
+              {estaGuardado ? "Quitar de guardados" : "Guardar"}
+            </button>
           )}
 
           {/* El botón solo se muestra al admin; la API también lo revisa (403 si no es admin) */}
@@ -115,6 +147,8 @@ function Detalle() {
         </aside>
 
         <div className="detalle-cuerpo">
+          <Galeria imagenes={aviso.imagenes} titulo={aviso.titulo} />
+
           {caracteristicas.length > 0 && (
             <ul className="detalle-caracteristicas">
               {caracteristicas.map((caracteristica) => (
@@ -125,6 +159,14 @@ function Detalle() {
 
           <h2>Sobre el lugar</h2>
           <p className="detalle-descripcion">{aviso.descripcion}</p>
+
+          <h2>Ubicación</h2>
+          <p className="detalle-descripcion">
+            {aviso.colonia}, {aviso.municipio}.{" "}
+            <a href={enlaceMapa} target="_blank" rel="noreferrer">
+              Ver en el mapa
+            </a>
+          </p>
         </div>
       </div>
     </>

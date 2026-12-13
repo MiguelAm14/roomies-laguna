@@ -47,6 +47,12 @@
   font-weight: 600;
 }
 
+.detalle-dueno-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .detalle-ubicacion {
   margin: 0 0 8px;
   font-size: 15px;

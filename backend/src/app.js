@@ -14,6 +14,7 @@ app.use(express.json());
 app.use(morgan("dev"));
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
+app.use("/uploads", express.static("uploads")); // fotos de los avisos (nivel 3)
 app.use("/api/auth", authRoutes);
 app.use("/api/avisos", avisoRoutes);
 app.use("/api/usuarios", usuarioRoutes);

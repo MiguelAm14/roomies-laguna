@@ -27,5 +27,14 @@ export function AuthProvider({ children }) {
     setUsuario(null);
   }
 
-  return <AuthContext.Provider value={{ usuario, login, logout }}>{children}</AuthContext.Provider>;
+  // Lista de ids de avisos guardados, para pintar el botón "Guardar" / "Quitar de guardados"
+  function actualizarGuardados(guardados) {
+    const usuarioNuevo = { ...usuario, guardados };
+    localStorage.setItem("usuario", JSON.stringify(usuarioNuevo));
+    setUsuario(usuarioNuevo);
+  }
+
+  return (
+    <AuthContext.Provider value={{ usuario, login, logout, actualizarGuardados }}>{children}</AuthContext.Provider>
+  );
 }

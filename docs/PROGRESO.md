@@ -27,10 +27,11 @@ Plantilla:
 
 ## Siguiente paso
 
-**Niveles 1 y 2 completos en `main` (PR #7) y README terminado (sin commit todavía).** Falta:
-1. Jona actualiza el servidor de OCI y prueba el flujo completo desde el dominio (login, listar, crear, WhatsApp, Mis avisos, admin). Si sus pasos reales difieren de la sección "Despliegue en OCI" del README, hay que corregirla.
-2. Colección de Postman/Thunder (Jona).
-3. Nivel 3 (imágenes, guardados, editar aviso, mapa): por la regla 9, cuando lo anterior funcione en OCI o si el equipo decide adelantarlo.
+**Niveles 1, 2 y 3 terminados (nivel 3 en la rama `feat/nivel-3`, sin commit todavía).** Falta:
+1. Commit, PR y merge a `main`.
+2. Despliegue completo en OCI con Jona. Ojo con lo nuevo del nivel 3 en Nginx: `client_max_body_size 10M` y `location /uploads/` (ya están en el README). Probar desde el dominio el flujo completo, incluida la subida de una foto.
+3. Confirmar con Jona el usuario SSH y la ruta de Nginx del README. Colección de Postman/Thunder (Jona).
+4. Ensayo de la demo (sección 9 de los requisitos).
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -64,14 +65,30 @@ Plantilla:
 
 ### Nivel 3 (si sobra tiempo)
 
-- [ ] Imágenes con multer + galería en el detalle
-- [ ] Guardados
-- [ ] Pantalla para editar aviso
-- [ ] Mapa con OpenStreetMap
+- [x] Imágenes con multer + galería en el detalle
+- [x] Guardados
+- [x] Pantalla para editar aviso
+- [x] Mapa con OpenStreetMap (enlace "Ver en el mapa"; sin Leaflet ni mapa incrustado)
 
 ---
 
 ## Bitácora
+
+### 2026-12-13 · Nivel 3: fotos, guardados, editar y mapa (rama `feat/nivel-3`)
+- **Quién:** Miguel
+- **Nivel:** 3
+- **Hecho:**
+  - **Fotos (backend):** se agregó `multer`. `POST /avisos` acepta `multipart/form-data` con hasta 3 fotos (JPG/PNG/WEBP, 2 MB cada una). Multer las deja en memoria: el controlador valida el aviso primero y solo entonces las guarda en `backend/uploads/` con un nombre al azar, para que no queden archivos de avisos que no se crearon. Express sirve `/uploads`. Al eliminar un aviso se borran sus fotos, y el seed también borra las de los avisos de prueba que reemplaza. Mensajes de error de fotos en el `errorHandler`.
+  - **Guardados (backend):** `POST /avisos/:id/guardar` (interruptor) y `GET /avisos/guardados` (incluye los rentados; los eliminados desaparecen).
+  - **Fotos (frontend):** Publicar siempre manda FormData, con un campo de fotos validado en el cliente. `Galeria` en el detalle (foto grande y miniaturas). La tarjeta dice "N fotos" sin mostrar imágenes.
+  - **Guardados (frontend):** botón "Guardar / Quitar de guardados" en el detalle (con sesión y si no eres el dueño); `actualizarGuardados` en `AuthContext`; página `Guardados`.
+  - **Editar:** `/avisos/:id/editar` reusa Publicar (carga el aviso y su WhatsApp, guarda con `PUT`, las fotos no cambian). Enlace "Editar" en el detalle del dueño y en Mis avisos.
+  - **Mapa:** enlace "Ver en el mapa" que abre OpenStreetMap buscando la colonia. Es la alternativa sencilla: sin Leaflet, sin otra dependencia y sin llamar a Nominatim desde la app.
+  - **Encabezado:** enlace "Guardados".
+  - **Proxy de Vite:** también manda `/uploads`.
+- **Archivos:** `backend/package.json` (multer), `backend/src/middleware/upload.js`, `backend/src/middleware/errorHandler.js`, `backend/src/controllers/avisoController.js`, `backend/src/routes/avisoRoutes.js`, `backend/src/app.js`, `backend/src/seed.js`, `frontend/vite.config.js`, `frontend/src/services/api.js`, `frontend/src/context/AuthContext.jsx`, `frontend/src/components/` (`Galeria`, `TarjetaAviso`, `Encabezado`), `frontend/src/pages/` (`Publicar`, `Detalle`, `Guardados`, `MisAvisos`), `frontend/src/App.jsx`, `docs/API.md`, `README.md`
+- **Cómo probar:** con `usuario@roomies.mx`, publicar un aviso con 2 o 3 fotos y verlas en el detalle. Editarlo desde Mis avisos. Con `admin@roomies.mx`, guardarlo, verlo en Guardados y eliminarlo (sus fotos se borran de `backend/uploads/`).
+- **Pendiente / problemas:** Nada que falle. Backend probado con curl en una base aparte: fotos válidas, inválidas, de más de 2 MB, más de 3, validación fallida sin archivos sueltos, JSON sin fotos, guardar, quitar, rentado en guardados, `PUT` sin tocar fotos y eliminar borrando fotos. Frontend probado en Chrome con 23 casos de nivel 3 (incluye subir archivos reales). Se repitieron los 20 de nivel 1 y los 32 de nivel 2, todos bien y sin errores en la consola. Capturas revisadas en escritorio y en celular. En OCI hay que agregar a Nginx `client_max_body_size` y `location /uploads/` (ya están en el README).
 
 ### 2026-12-13 · README terminado
 - **Quién:** Miguel

@@ -1,0 +1,38 @@
+.galeria {
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+
+.galeria-principal {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--gris-fondo); /* mientras carga */
+  border: var(--borde);
+}
+
+.galeria-miniaturas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.galeria-miniatura {
+  padding: 0;
+  background: var(--gris-fondo);
+  border: var(--borde);
+  cursor: pointer;
+}
+
+.galeria-miniatura.activa {
+  border: 3px solid var(--azul);
+}
+
+.galeria-miniatura img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}

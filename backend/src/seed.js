@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { rm } from "node:fs/promises";
 import bcrypt from "bcrypt";
 import mongoose from "mongoose";
 import { conectarDB } from "./config/db.js";
@@ -92,7 +93,14 @@ for (const datos of USUARIOS) {
 }
 const usuarioDemo = usuarios[1];
 
-// Solo se reemplazan los avisos del usuario de prueba; los de otros usuarios no se tocan
+// Solo se reemplazan los avisos del usuario de prueba; los de otros usuarios no se tocan.
+// Si tenían fotos, se borran también ("/uploads/x.jpg" → "uploads/x.jpg").
+const anteriores = await Aviso.find({ creadoPor: usuarioDemo._id });
+for (const aviso of anteriores) {
+  for (const ruta of aviso.imagenes) {
+    await rm(ruta.slice(1), { force: true });
+  }
+}
 await Aviso.deleteMany({ creadoPor: usuarioDemo._id });
 await Aviso.insertMany(AVISOS.map((aviso) => ({ ...aviso, creadoPor: usuarioDemo._id })));
 

@@ -42,6 +42,12 @@
   gap: 8px;
 }
 
+.publicar-nota {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gris-texto);
+}
+
 .publicar-acciones {
   display: flex;
   align-items: center;
