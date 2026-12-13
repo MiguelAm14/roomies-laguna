@@ -1,0 +1,33 @@
+.listado-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.listado-barra p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.listado-barra select {
+  min-height: 44px;
+  padding: 8px 10px;
+  font: inherit;
+  border: 1.5px solid var(--gris-borde);
+  border-radius: 0;
+  background: var(--blanco);
+}
+
+.listado-vacio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.listado-vacio p {
+  margin: 0;
+}

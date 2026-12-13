@@ -1,0 +1,10 @@
+.pie {
+  border-top: var(--borde);
+  font-size: 14px;
+}
+
+.pie p {
+  margin: 0 auto;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}

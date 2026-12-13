@@ -27,11 +27,9 @@ Plantilla:
 
 ## Siguiente paso
 
-**Configuración para OCI y seed listos (rama `chore/config-despliegue`, PR #5).** Falta:
-1. **Merge** del PR #5 a `main` antes de las 8:00 PM del 2026-12-13 y mandarle a Jona el resumen (repo, puerto, BD, `.env`, usuarios).
-2. Invitar a Jona al repo (es privado).
+**Frontend nivel 1 listo (rama `feat/frontend-nivel-1`, sin commit todavía).** Falta: commit, PR y merge a `main`, y que Jona redespliegue en OCI.
 
-Después: frontend nivel 1 (Router, AuthContext, Login/Registro, Listado, Detalle, Publicar, 404). `services/api.js` ya existe.
+Después, frontend nivel 2 en su propia rama: chips (Publicar y Listado, orden "Más coincidencias"), `ContactoTiras` en el detalle (hoy la columna derecha solo tiene "Eliminar aviso" para el admin), Mis avisos con Rentado/Disponible, `BuscadorSugerencias` y la página Usuarios (admin), con sus enlaces en el encabezado.
 
 > Al terminar cada tarea, el agente reescribe esta sección con lo que sigue.
 
@@ -46,9 +44,9 @@ Después: frontend nivel 1 (Router, AuthContext, Login/Registro, Listado, Detall
 - [x] Auth: registro, login, `verificarToken`, `soloAdmin`
 - [x] CRUD de avisos (`GET`, `GET /:id`, `POST`, `PUT`, `DELETE` solo admin) con filtros y orden
 - [x] Middleware `notFound` y `errorHandler`
-- [ ] Frontend: Router, `services/api.js`, AuthContext
-- [ ] Páginas: Inicio, Listado (loading / error / vacío), Detalle, Publicar, Login, Registro, 404
-- [ ] Botón Eliminar visible solo para admin
+- [x] Frontend: Router, `services/api.js`, AuthContext
+- [x] Páginas: Inicio, Listado (loading / error / vacío), Detalle, Publicar, Login, Registro, 404
+- [x] Botón Eliminar visible solo para admin
 - [ ] Despliegue en OCI: Mongo, PM2, Nginx, acceso por IP pública
 - [ ] README (instalación local, OCI, endpoints, usuarios de prueba, quién hizo qué)
 
@@ -73,6 +71,14 @@ Después: frontend nivel 1 (Router, AuthContext, Login/Registro, Listado, Detall
 ---
 
 ## Bitácora
+
+### 2026-12-13 · Frontend nivel 1 (rama `feat/frontend-nivel-1`)
+- **Quién:** Miguel
+- **Nivel:** 1
+- **Hecho:** Router con las rutas `/`, `/avisos`, `/avisos/:id`, `/avisos/nuevo` (protegida), `/login`, `/registro` y 404. `AuthContext` (usuario y token en `localStorage`, `login`/`logout`) y `RutaProtegida` (sin sesión → `/login` y al entrar regresa a la página). `Encabezado` (con menú en celular), `Pie` y `TarjetaAviso`. `FiltrosAvisos`, una barra de búsqueda que comparten Inicio y Listado: texto, municipio, tipo y renta máx. Inicio con los 6 avisos más recientes. Listado con los filtros en la URL, orden, contador y estados de carga, error con "Reintentar" y vacío con "Quitar filtros". Detalle con "Eliminar aviso" solo para el admin (pide confirmación). Publicar con formulario controlado y validación por campo. Entrar y Registro. Estilos según `docs/UI.md`; clases comunes en `index.css`.
+- **Archivos:** `frontend/src/App.jsx`, `main.jsx`, `index.css`, `context/AuthContext.jsx`, `constants/catalogos.js`, `utils/formato.js`, `components/` (`Encabezado`, `Pie`, `RutaProtegida`, `TarjetaAviso`, `FiltrosAvisos`, cada uno con su `.css`), `pages/` (`Inicio`, `Listado`, `Detalle`, `Publicar`, `Entrar`, `Registro`, `NoEncontrado`)
+- **Cómo probar:** `npm run seed` y `npm run dev` en `backend/`; en `frontend/` copiar `.env.example` a `.env` y `npm run dev`; abrir `http://localhost:5173`. Entrar con `usuario@roomies.mx` / `usuario123` y publicar; entrar con `admin@roomies.mx` / `admin123` y eliminar desde el detalle.
+- **Pendiente / problemas:** Nada que falle. Se probó en Chrome con 20 casos: filtros y orden, vacío y "Quitar filtros", login incorrecto, redirección a login y regreso, validación y alta de un aviso, Eliminar solo para el admin, 401 con token vencido (borra la sesión y manda a `/login`), Salir, aviso inexistente y 404, sin errores en la consola. También se revisó cómo se ve en escritorio y en celular (390 px). `lint` y `build` limpios. Sin `frontend/.env`, la app no encuentra la API: hay que copiarlo de `.env.example`, igual que en OCI. `FiltrosAvisos` es un componente que no estaba en la lista de la sección 2 de los requisitos; se agregó para no repetir la barra en dos páginas.
 
 ### 2026-12-13 · Script seed (rama `chore/config-despliegue`)
 - **Quién:** Miguel (OPS-10, lo pidió Jona)

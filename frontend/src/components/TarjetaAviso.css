@@ -1,0 +1,60 @@
+.tarjeta-aviso {
+  display: block;
+  padding: 18px 20px 20px;
+  color: var(--tinta);
+  text-decoration: none;
+  border: var(--borde);
+}
+
+.tarjeta-aviso .etiqueta-rentado {
+  margin-bottom: 8px;
+}
+
+.tarjeta-ubicacion {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--azul);
+}
+
+.tarjeta-titulo {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--azul);
+}
+
+.tarjeta-aviso:hover .tarjeta-titulo {
+  text-decoration: underline;
+}
+
+.tarjeta-precio {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+  background: var(--amarillo);
+}
+
+.tarjeta-precio.tachado {
+  text-decoration: line-through;
+}
+
+.tarjeta-etiquetas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .tarjeta-titulo {
+    font-size: 22px;
+  }
+
+  .tarjeta-precio {
+    font-size: 21px;
+  }
+}
