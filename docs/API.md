@@ -439,7 +439,9 @@ export const crearAviso = (aviso) => pedir("/avisos", { method: "POST", body: JS
 ```
 
 - El `message` del error es el de la API, listo para mostrarse en la UI.
-- Si un error trae `status === 401` en una página con sesión, se llama a `logout()` del AuthContext y se manda a `/login`.
+- `VITE_API_URL=/api` (ruta relativa). En desarrollo el proxy de Vite manda `/api` a `localhost:3000`; en OCI lo hace Nginx.
+- Si llega un `401` y se había mandado token (sesión vencida), `pedir` borra `token` y `usuario` de `localStorage` y manda a `/login`. Un `401` sin token (login con datos incorrectos) solo lanza el error.
+- Un `403` lanza el error con el mensaje de la API (por ejemplo "Solo un administrador puede hacer esto"), que la página muestra.
 
 ---
 

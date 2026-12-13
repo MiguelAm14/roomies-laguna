@@ -202,7 +202,7 @@ Endpoints, filtros, permisos, formatos de petición/respuesta y errores: ver **`
 
 ### Datos de ejemplo (seed)
 
-Script `backend/src/seed.js` (`npm run seed`): conecta a Mongo, **borra** usuarios y avisos, crea los usuarios de prueba (contraseñas con bcrypt) y los avisos, y se desconecta.
+Script `backend/src/seed.js` (`npm run seed`): conecta a Mongo, crea o actualiza los usuarios de prueba por correo (upsert, contraseñas con bcrypt), **borra y vuelve a crear solo los avisos de `usuario@roomies.mx`** y se desconecta. Se puede correr varias veces sin duplicar nada y sin borrar lo que hayan creado otros usuarios (importante en OCI).
 
 - "Cuarto amueblado cerca del ITL" · Cuarto · Torreón · Tecnológico · $2,800 · amueblado · *Ideal para estudiantes, Cerca de universidad, Internet incluido*
 - "Depa 2 recámaras" · Departamento · Gómez Palacio · Centro · $5,500 · *Céntrico, Estacionamiento*
@@ -213,7 +213,7 @@ Script `backend/src/seed.js` (`npm run seed`): conecta a Mongo, **borra** usuari
 
 Todos con `creadoPor` = `usuario@roomies.mx` y teléfonos de prueba `8710000001`, `8710000002`, … (no reales).
 
-Usuarios de prueba: `admin@roomies.mx` (admin) y `usuario@roomies.mx` (usuario). Sus contraseñas se definen en el seed y se anotan en el README: son cuentas de demo, nunca contraseñas reales.
+Usuarios de prueba: `admin@roomies.mx` / `admin123` (admin) y `usuario@roomies.mx` / `usuario123` (usuario). Están en el seed y en el README: son cuentas de demo, nunca contraseñas reales.
 
 ### Reparto de trabajo (2 personas)
 
