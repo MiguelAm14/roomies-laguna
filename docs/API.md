@@ -261,7 +261,7 @@ GET /api/avisos/sugerencias?q=gomez   →   [ { "tipo": "municipio", "texto": "G
 - Colonias: `Aviso.find({ colonia: regex, disponible: true }).select("colonia municipio").limit(50)` y se quitan repetidos en JavaScript.
 - Con menos de 3 caracteres responde `[]` (no es error).
 
-Al elegir una sugerencia, el frontend navega a `/avisos?municipio=...` (municipio) o `/avisos?municipio=...&colonia=...` (colonia).
+Al elegir una sugerencia, el frontend navega a `/avisos?municipio=...` (municipio) o `/avisos?municipio=...&q=...` (colonia: su nombre queda escrito en "¿Qué buscas?", así se ve y se puede borrar). Los demás filtros que ya estaban puestos se conservan.
 
 ### `GET /avisos/mios` · Con sesión
 

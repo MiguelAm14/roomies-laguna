@@ -1,8 +1,9 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { obtenerAviso, eliminarAviso } from "../services/api.js";
+import { obtenerAviso, eliminarAviso, cambiarDisponible } from "../services/api.js";
 import { AuthContext } from "../context/AuthContext.jsx";
 import { formatoRenta, haceCuanto } from "../utils/formato.js";
+import ContactoTiras from "../components/ContactoTiras.jsx";
 import "./Detalle.css";
 
 function Detalle() {
@@ -12,8 +13,8 @@ function Detalle() {
   const [aviso, setAviso] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  const [eliminando, setEliminando] = useState(false);
-  const [errorEliminar, setErrorEliminar] = useState("");
+  const [ocupado, setOcupado] = useState(false); // mientras se elimina o se cambia Rentado/Disponible
+  const [errorAccion, setErrorAccion] = useState("");
 
   useEffect(() => {
     async function cargar() {
@@ -32,15 +33,28 @@ function Detalle() {
 
   async function eliminar() {
     if (!window.confirm("¿Eliminar este aviso? No se puede deshacer.")) return;
-    setEliminando(true);
-    setErrorEliminar("");
+    setOcupado(true);
+    setErrorAccion("");
     try {
       await eliminarAviso(id);
       navigate("/avisos");
     } catch (err) {
-      setErrorEliminar(err.message);
+      setErrorAccion(err.message);
     } finally {
-      setEliminando(false);
+      setOcupado(false);
+    }
+  }
+
+  async function cambiarDisponibilidad() {
+    setOcupado(true);
+    setErrorAccion("");
+    try {
+      const actualizado = await cambiarDisponible(id, !aviso.disponible);
+      setAviso({ ...aviso, disponible: actualizado.disponible });
+    } catch (err) {
+      setErrorAccion(err.message);
+    } finally {
+      setOcupado(false);
     }
   }
 
@@ -55,6 +69,8 @@ function Detalle() {
     );
   }
 
+  // Es dueño si el aviso lo creó el usuario en sesión: ve sus acciones en lugar del contacto
+  const esDueno = usuario && aviso.creadoPor?._id === usuario._id;
   // "Amueblado" no es etiqueta en la BD, pero en el detalle se muestra junto con las demás
   const caracteristicas = aviso.amueblado ? ["Amueblado", ...aviso.etiquetas] : aviso.etiquetas;
 
@@ -65,7 +81,7 @@ function Detalle() {
       </Link>
 
       <div className="detalle">
-        <article className="detalle-contenido">
+        <div className="detalle-cabecera">
           {!aviso.disponible && <span className="etiqueta-rentado">Rentado</span>}
           <p className="detalle-ubicacion">
             {aviso.tipo} en {aviso.colonia}, {aviso.municipio}
@@ -75,7 +91,30 @@ function Detalle() {
           <p className="detalle-publicado">
             Publicado por {aviso.creadoPor?.nombre || "un usuario"} {haceCuanto(aviso.createdAt)}
           </p>
+        </div>
 
+        <aside className="detalle-lado">
+          {esDueno ? (
+            <div className="detalle-dueno">
+              <p>Este aviso es tuyo.</p>
+              <button type="button" className="boton boton-secundario" onClick={cambiarDisponibilidad} disabled={ocupado}>
+                {aviso.disponible ? "Marcar como rentado" : "Marcar como disponible"}
+              </button>
+            </div>
+          ) : (
+            <ContactoTiras aviso={aviso} />
+          )}
+
+          {/* El botón solo se muestra al admin; la API también lo revisa (403 si no es admin) */}
+          {usuario?.rol === "admin" && (
+            <button type="button" className="boton boton-peligro" onClick={eliminar} disabled={ocupado}>
+              Eliminar aviso
+            </button>
+          )}
+          {errorAccion && <p className="error-campo">{errorAccion}</p>}
+        </aside>
+
+        <div className="detalle-cuerpo">
           {caracteristicas.length > 0 && (
             <ul className="detalle-caracteristicas">
               {caracteristicas.map((caracteristica) => (
@@ -86,17 +125,7 @@ function Detalle() {
 
           <h2>Sobre el lugar</h2>
           <p className="detalle-descripcion">{aviso.descripcion}</p>
-        </article>
-
-        <aside className="detalle-lado">
-          {/* El botón solo se muestra al admin; la API también lo revisa (403 si no es admin) */}
-          {usuario?.rol === "admin" && (
-            <button type="button" className="boton boton-peligro" onClick={eliminar} disabled={eliminando}>
-              {eliminando ? "Eliminando…" : "Eliminar aviso"}
-            </button>
-          )}
-          {errorEliminar && <p className="error-campo">{errorEliminar}</p>}
-        </aside>
+        </div>
       </div>
     </>
   );

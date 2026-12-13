@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { crearAviso } from "../services/api.js";
-import { MUNICIPIOS, TIPOS } from "../constants/catalogos.js";
+import { MUNICIPIOS, TIPOS, ETIQUETAS } from "../constants/catalogos.js";
+import Chip from "../components/Chip.jsx";
 import "./Publicar.css";
 
 const AVISO_VACIO = {
@@ -11,6 +12,7 @@ const AVISO_VACIO = {
   colonia: "",
   renta: "",
   amueblado: false,
+  etiquetas: [],
   descripcion: "",
   telefono: "",
 };
@@ -36,6 +38,14 @@ function Publicar() {
   function cambiar(evento) {
     const { name, type, value, checked } = evento.target;
     setAviso({ ...aviso, [name]: type === "checkbox" ? checked : value });
+  }
+
+  // Agrega o quita una característica (selección múltiple)
+  function cambiarEtiqueta(etiqueta) {
+    const etiquetas = aviso.etiquetas.includes(etiqueta)
+      ? aviso.etiquetas.filter((actual) => actual !== etiqueta)
+      : [...aviso.etiquetas, etiqueta];
+    setAviso({ ...aviso, etiquetas });
   }
 
   async function publicar(evento) {
@@ -113,6 +123,20 @@ function Publicar() {
             Amueblado
           </label>
         </div>
+
+        <fieldset className="publicar-caracteristicas">
+          <legend>Características</legend>
+          <div className="publicar-chips">
+            {ETIQUETAS.map((etiqueta) => (
+              <Chip
+                key={etiqueta}
+                texto={etiqueta}
+                activo={aviso.etiquetas.includes(etiqueta)}
+                onClick={() => cambiarEtiqueta(etiqueta)}
+              />
+            ))}
+          </div>
+        </fieldset>
 
         <label className="campo">
           Descripción

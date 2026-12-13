@@ -1,0 +1,45 @@
+.buscador {
+  position: relative;
+}
+
+/* La lista queda pegada debajo del campo, encima de lo demás */
+.buscador-lista {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--blanco);
+  border: var(--borde);
+}
+
+.buscador-opcion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--tinta);
+  text-align: left;
+  background: var(--blanco);
+  border: none;
+  cursor: pointer;
+}
+
+.buscador-opcion:hover,
+.buscador-opcion.activa {
+  background: #F1F3F6;
+}
+
+.buscador-detalle {
+  font-size: 14px;
+  color: var(--gris-texto);
+  white-space: nowrap;
+}
