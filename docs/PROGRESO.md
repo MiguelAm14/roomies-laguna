@@ -27,10 +27,9 @@ Plantilla:
 
 ## Siguiente paso
 
-**Configuración para OCI lista (rama `chore/config-despliegue`).** Pendientes que pidió Jona:
-1. **Seed:** decidir si borra todo (como dice la sección "Datos de ejemplo" de `docs/REQUISITOS_PROYECTO_FINAL.md`) o hace upsert de usuarios y solo recrea los avisos del usuario de prueba. Luego escribir `backend/src/seed.js` y poner las contraseñas en el README.
-2. **Merge** del PR a `main` antes de las 8:00 PM del 2026-12-13 y mandarle a Jona el resumen (repo, puerto, BD, `.env`, usuarios).
-3. Invitar a Jona al repo (es privado).
+**Configuración para OCI y seed listos (rama `chore/config-despliegue`, PR #5).** Falta:
+1. **Merge** del PR #5 a `main` antes de las 8:00 PM del 2026-12-13 y mandarle a Jona el resumen (repo, puerto, BD, `.env`, usuarios).
+2. Invitar a Jona al repo (es privado).
 
 Después: frontend nivel 1 (Router, AuthContext, Login/Registro, Listado, Detalle, Publicar, 404). `services/api.js` ya existe.
 
@@ -61,7 +60,8 @@ Después: frontend nivel 1 (Router, AuthContext, Login/Registro, Listado, Detall
 - [x] Búsqueda sin importar acentos (`regexSinAcentos`)
 - [ ] Buscador de Inicio con sugerencias desde 3 letras (`/avisos/sugerencias`)
 - [ ] Admin de usuarios (hacer admin / quitar admin)
-- [ ] Script seed y colección Postman/Thunder
+- [x] Script seed
+- [ ] Colección Postman/Thunder
 
 ### Nivel 3 (si sobra tiempo)
 
@@ -74,13 +74,21 @@ Después: frontend nivel 1 (Router, AuthContext, Login/Registro, Listado, Detall
 
 ## Bitácora
 
+### 2026-12-13 · Script seed (rama `chore/config-despliegue`)
+- **Quién:** Miguel (OPS-10, lo pidió Jona)
+- **Nivel:** 2
+- **Hecho:** `npm run seed` crea o actualiza por correo (upsert) `admin@roomies.mx` / `admin123` y `usuario@roomies.mx` / `usuario123` con bcrypt (igual que el registro), y borra y vuelve a crear solo los 6 avisos de `usuario@roomies.mx` (uno rentado). No toca usuarios ni avisos de otros. Se actualizó la sección "Datos de ejemplo" de los requisitos (antes decía que borraba todo) y el README.
+- **Archivos:** `backend/src/seed.js`, `README.md`, `docs/REQUISITOS_PROYECTO_FINAL.md`
+- **Cómo probar:** en `backend/`, `npm run seed` dos veces → sigue habiendo 2 usuarios y 6 avisos de prueba. Login con `curl.exe` y las cuentas de arriba; `GET /api/avisos` devuelve 5 (el rentado no sale).
+- **Pendiente / problemas:** Nada. Probado en una base aparte: dos corridas sin duplicar, un usuario y un aviso ajenos quedaron intactos, y el seed regresa a `usuario` el rol de la cuenta de prueba aunque la hayan hecho admin.
+
 ### 2026-12-13 · Configuración para despliegue en OCI (rama `chore/config-despliegue`)
 - **Quién:** Miguel (tareas OPS-06, OPS-07, OPS-10 y OPS-11 que pidió Jona)
 - **Nivel:** 1
 - **Hecho:** la API se detiene con un mensaje claro si falta `MONGODB_URI` o `JWT_SECRET`. `VITE_API_URL=/api` (ruta relativa) y proxy de Vite `/api` → `localhost:3000`. `services/api.js` con una función por endpoint: manda `Bearer`; con 401 y token borra la sesión y manda a `/login`; con 403 lanza el mensaje de la API. Borrador del README (requisitos, instalación local, variables, usuarios de prueba, scripts).
 - **Archivos:** `backend/src/server.js`, `frontend/vite.config.js`, `frontend/.env.example`, `frontend/src/services/api.js`, `docs/API.md` (sección "Uso desde el frontend"), `README.md`
 - **Cómo probar:** `npm start` en `backend/` y `npm run dev` en `frontend/`; `curl.exe http://localhost:5173/api/health` → `{"status":"ok"}` (pasa por el proxy). Sin `.env`, `node src/server.js` dice qué variable falta y sale con código 1. `npm run build` compila sin errores.
-- **Pendiente / problemas:** `seed.js` no existe todavía (falta decidir si borra o hace upsert; ver "Siguiente paso"). Las contraseñas de prueba del README dicen "pendiente". README sin guía de OCI, endpoints ni "quién hizo qué". `docs/REQUISITOS_PROYECTO_FINAL.md` (sección 3) todavía muestra `VITE_API_URL=http://localhost:3000/api`; no se cambió porque ese archivo solo se edita si se pide.
+- **Pendiente / problemas:** README sin guía de OCI, endpoints ni "quién hizo qué". `docs/REQUISITOS_PROYECTO_FINAL.md` (sección 3) todavía muestra `VITE_API_URL=http://localhost:3000/api`; no se cambió porque ese archivo solo se edita si se pide.
 
 ### 2026-12-12 · Backend nivel 2 (rama `feat/backend-nivel-2`)
 - **Quién:** Miguel

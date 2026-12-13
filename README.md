@@ -71,10 +71,12 @@ Si falta `MONGODB_URI` o `JWT_SECRET`, la API no arranca y dice qué variable fa
 
 Los crea `npm run seed`. Son cuentas de demo, no contraseñas reales.
 
+El seed se puede correr varias veces: crea o actualiza estos 2 usuarios (busca por correo, no duplica) y vuelve a crear solo los avisos de `usuario@roomies.mx`. Los usuarios y avisos que haya creado otra gente no se tocan.
+
 | Correo | Rol | Contraseña |
 |---|---|---|
-| `admin@roomies.mx` | admin | *pendiente (se define en el seed)* |
-| `usuario@roomies.mx` | usuario | *pendiente (se define en el seed)* |
+| `admin@roomies.mx` | admin | `admin123` |
+| `usuario@roomies.mx` | usuario | `usuario123` |
 
 ## Scripts
 
@@ -82,6 +84,6 @@ Los crea `npm run seed`. Son cuentas de demo, no contraseñas reales.
 |---|---|---|
 | `backend/` | `npm run dev` | API con nodemon (puerto 3000) |
 | `backend/` | `npm start` | API sin nodemon (la que usa PM2) |
-| `backend/` | `npm run seed` | Carga los datos de ejemplo |
+| `backend/` | `npm run seed` | Crea o actualiza los usuarios y avisos de prueba |
 | `frontend/` | `npm run dev` | Vite (puerto 5173) |
 | `frontend/` | `npm run build` | Compila a `dist/` |
