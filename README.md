@@ -269,5 +269,5 @@ docs/           requisitos, contrato de la API, guía de UI y bitácora del proy
 
 |Número de control | Integrante  | Qué hizo |
 |---|---|---|
-|23130551| Miguel Alvarez Mallen | Backend (modelos, auth con JWT, CRUD de avisos con filtros y búsqueda sin acentos, sugerencias, roles, fotos con multer y guardados), frontend (páginas, componentes y estilos), script seed, configuración por `.env` y este README |
+|23130550| Miguel Alvarez Mallen | Backend (modelos, auth con JWT, CRUD de avisos con filtros y búsqueda sin acentos, sugerencias, roles, fotos con multer y guardados), frontend (páginas, componentes y estilos), script seed, configuración por `.env` y este README |
 |23130563| Carlos Jonathan Montoya Gonzalez | Integración y despliegue: instancia en Oracle Cloud, MongoDB, Node, PM2, Nginx, dominio, srcipt de `deploy.sh` y colección de API en Postman |
