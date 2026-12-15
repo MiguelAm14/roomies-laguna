@@ -1,0 +1,441 @@
+{
+  "info": {
+    "name": "Roomies Laguna API",
+    "description": "Colección de pruebas para la API REST de Roomies Laguna (Auth, Avisos, Usuarios y manejo de errores).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://23130563.fs1.jcarlos19.com/api" },
+    { "key": "tokenUsuario", "value": "" },
+    { "key": "tokenAdmin", "value": "" },
+    { "key": "avisoId", "value": "" },
+    { "key": "anaId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "01 - Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "02 - Registrar usuario (Ana López)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ana López\",\n  \"email\": \"ana@correo.com\",\n  \"password\": \"secreto123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "03 - Login Usuario (guarda tokenUsuario)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) {",
+                  "  pm.collectionVariables.set('tokenUsuario', res.token);",
+                  "  if (pm.environment.name) pm.environment.set('tokenUsuario', res.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usuario@roomies.mx\",\n  \"password\": \"usuario123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "04 - Login Admin (guarda tokenAdmin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) {",
+                  "  pm.collectionVariables.set('tokenAdmin', res.token);",
+                  "  if (pm.environment.name) pm.environment.set('tokenAdmin', res.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@roomies.mx\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Avisos",
+      "item": [
+        {
+          "name": "05a - Listar avisos (municipio y rentaMax)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/avisos?municipio=Lerdo&rentaMax=3500",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos"],
+              "query": [
+                { "key": "municipio", "value": "Lerdo" },
+                { "key": "rentaMax", "value": "3500" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "05b - Listar avisos (tipo Cuarto y amueblado)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/avisos?tipo=Cuarto&amueblado=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos"],
+              "query": [
+                { "key": "tipo", "value": "Cuarto" },
+                { "key": "amueblado", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "05c - Buscar avisos (q=tecnologico sin acento)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/avisos?q=tecnologico",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos"],
+              "query": [
+                { "key": "q", "value": "tecnologico" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "06 - Crear aviso (guarda avisoId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const id = res._id || (res.aviso && res.aviso._id) || (res.data && res.data._id);",
+                  "if (id) {",
+                  "  pm.collectionVariables.set('avisoId', id);",
+                  "  if (pm.environment.name) pm.environment.set('avisoId', id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{tokenUsuario}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Cuarto de prueba\",\n  \"descripcion\": \"Aviso creado desde la colección\",\n  \"tipo\": \"Cuarto\",\n  \"municipio\": \"Lerdo\",\n  \"colonia\": \"Centro\",\n  \"renta\": 2500,\n  \"telefono\": \"8710000099\",\n  \"etiquetas\": [\"Pet friendly\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/avisos",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos"]
+            }
+          }
+        },
+        {
+          "name": "07 - Ver detalle del aviso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/avisos/{{avisoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "{{avisoId}}"]
+            }
+          }
+        },
+        {
+          "name": "08 - Editar aviso (cambia renta a 2700)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{tokenUsuario}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Cuarto de prueba\",\n  \"descripcion\": \"Aviso editado desde la colección\",\n  \"tipo\": \"Cuarto\",\n  \"municipio\": \"Lerdo\",\n  \"colonia\": \"Centro\",\n  \"renta\": 2700,\n  \"telefono\": \"8710000099\",\n  \"etiquetas\": [\"Pet friendly\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/avisos/{{avisoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "{{avisoId}}"]
+            }
+          }
+        },
+        {
+          "name": "09 - Cambiar disponibilidad del aviso",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{tokenUsuario}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"disponible\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/avisos/{{avisoId}}/disponible",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "{{avisoId}}", "disponible"]
+            }
+          }
+        },
+        {
+          "name": "10 - Listar mis avisos",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenUsuario}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/avisos/mios",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "mios"]
+            }
+          }
+        },
+        {
+          "name": "11 - Ver contacto de WhatsApp (con token)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenUsuario}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/avisos/{{avisoId}}/contacto",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "{{avisoId}}", "contacto"]
+            }
+          }
+        },
+        {
+          "name": "12a - Guardar aviso (con tokenAdmin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/avisos/{{avisoId}}/guardar",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "{{avisoId}}", "guardar"]
+            }
+          }
+        },
+        {
+          "name": "12b - Listar avisos guardados",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/avisos/guardados",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "guardados"]
+            }
+          }
+        },
+        {
+          "name": "13 - Eliminar aviso con tokenUsuario (debe dar 403)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenUsuario}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/avisos/{{avisoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "{{avisoId}}"]
+            }
+          }
+        },
+        {
+          "name": "14 - Eliminar aviso con tokenAdmin (debe dar 200)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/avisos/{{avisoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "{{avisoId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Usuarios (Solo Admin)",
+      "item": [
+        {
+          "name": "15 - Listar usuarios (guarda anaId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "const list = Array.isArray(res) ? res : (res.usuarios || res.data || []);",
+                  "const ana = list.find(u => u.email === 'ana@correo.com');",
+                  "if (ana && ana._id) {",
+                  "  pm.collectionVariables.set('anaId', ana._id);",
+                  "  if (pm.environment.name) pm.environment.set('anaId', ana._id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios"]
+            }
+          }
+        },
+        {
+          "name": "16 - Cambiar rol de Ana a admin",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{tokenAdmin}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{anaId}}/rol",
+              "host": ["{{baseUrl}}"],
+              "path": ["usuarios", "{{anaId}}", "rol"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Errores (Casos de prueba)",
+      "item": [
+        {
+          "name": "17 - Crear aviso sin título (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{tokenUsuario}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Aviso sin título para probar validación\",\n  \"tipo\": \"Cuarto\",\n  \"municipio\": \"Lerdo\",\n  \"renta\": 2500\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/avisos",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos"]
+            }
+          }
+        },
+        {
+          "name": "18 - Ver aviso con ID inválido (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/avisos/123",
+              "host": ["{{baseUrl}}"],
+              "path": ["avisos", "123"]
+            }
+          }
+        },
+        {
+          "name": "19 - Ruta inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/noexiste",
+              "host": ["{{baseUrl}}"],
+              "path": ["noexiste"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -135,6 +135,14 @@ curl http://localhost:3000/api/health
 curl -X POST http://localhost:3000/api/auth/login -H "Content-Type: application/json" -d "{\"email\":\"admin@roomies.mx\",\"password\":\"admin123\"}"
 curl "http://localhost:3000/api/avisos?municipio=Torre%C3%B3n&rentaMax=3500"
 ```
+### Colección de Postman
+
+La colección lista para probar todos los endpoints (incluyendo permisos por rol y casos de error) está en [`docs/coleccion-api.json`](docs/coleccion-api.json).
+
+1. En Postman haz clic en **Import** y selecciona `docs/coleccion-api.json`.
+2. Usa las variables incluidas en la colección (o crea un *Environment* con `baseUrl` apuntando a `http://23130563.fs1.jcarlos19.com/api`, `tokenUsuario`, `tokenAdmin`, `avisoId` y `anaId`).
+3. Ejecuta las peticiones en orden (`01` a `19`): los scripts de prueba guardan automáticamente los tokens e IDs conforme avanzas.
+
 
 ## Despliegue en OCI
 
@@ -237,6 +245,7 @@ cd backend && npm ci && pm2 restart api
 cd ../frontend && npm ci && npm run build
 sudo cp -r dist/* /usr/share/nginx/html/
 ```
+También puedes ejecutar el script automatizado en la raíz del proyecto (`~/roomies-laguna/deploy.sh`), que corre estos comandos junto con `restorecon` y `systemctl reload nginx`.
 
 ### Si el puerto 80 no responde
 
@@ -258,7 +267,7 @@ docs/           requisitos, contrato de la API, guía de UI y bitácora del proy
 
 ## Equipo
 
-| Integrante | Qué hizo |
-|---|---|
-| Miguel | Backend (modelos, auth con JWT, CRUD de avisos con filtros y búsqueda sin acentos, sugerencias, roles, fotos con multer y guardados), frontend (páginas, componentes y estilos), script seed, configuración por `.env` y este README |
-| Jona | Integración y despliegue: instancia en Oracle Cloud, MongoDB, Node, PM2, Nginx y dominio |
+|Número de control | Integrante  | Qué hizo |
+|---|---|---|
+|23130551| Miguel Alvarez Mallen | Backend (modelos, auth con JWT, CRUD de avisos con filtros y búsqueda sin acentos, sugerencias, roles, fotos con multer y guardados), frontend (páginas, componentes y estilos), script seed, configuración por `.env` y este README |
+|23130563| Carlos Jonathan Montoya Gonzalez | Integración y despliegue: instancia en Oracle Cloud, MongoDB, Node, PM2, Nginx, dominio, srcipt de `deploy.sh` y colección de API en Postman |
